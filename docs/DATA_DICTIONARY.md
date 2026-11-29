@@ -19,9 +19,9 @@ On withdrawal, task responses, timings, game sessions, handoffs, assignment and 
 
 ## Versions
 
-- App: `pilot-1.2.1`.
+- App: `pilot-1.3.0`.
 - Protocol: `external-survey-no-break-2`.
-- Stimulus: `stimuli-5-bilingual-board-draft`.
+- Stimulus: Dragon Castle `stimuli-6-dragon-walkthrough-draft`; Azul `stimuli-5-bilingual-board-draft`.
 - Rules: `rules-1-source-checked`.
 - External questionnaire: not configured. Set `PILOT_QUESTIONNAIRE_VERSION` when the actual instrument is published.
 

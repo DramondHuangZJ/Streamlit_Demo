@@ -200,7 +200,7 @@ with st.empty().container():
         st.subheader(tr('In the box','组件概览'));st.write(text(game['components'],LANG))
         next_button(stage,tr('Learn the rules','学习规则'))
     elif kind=='learn':
-        if gid=='azul':
+        if game.get('walkthrough'):
             overview=game['board_overview']
             st.subheader(text(overview['title'],LANG))
             st.write(text(overview['intro'],LANG))
@@ -210,17 +210,18 @@ with st.empty().container():
                     st.subheader(text(area['title'],LANG))
                     st.write(text(area['text'],LANG))
                     st.caption(text(area['example'],LANG))
-            st.caption(text(overview['score_track'],LANG))
-            st.write(tr('Follow one turn from choosing tiles to placing them. Wall tiling happens later, after all shared tiles have been taken.','跟随一个回合，了解如何选砖及放砖。公共瓷砖全部取完后，才进入铺墙阶段。'))
-            st.info(tr('CHOOSE → PLACE · repeat turns → TILE THE WALL → SCORE','选砖 → 放砖 · 轮流重复 → 铺墙 → 计分'))
+            st.caption(text(overview.get('note',overview.get('score_track','')),LANG))
+            st.write(text(game['lesson_intro'],LANG))
+            st.info(text(game['lesson_flow'],LANG))
             for step in game['walkthrough']:
                 with st.container(border=True):
                     st.subheader(text(step['title'],LANG))
                     st.write(text(step['text'],LANG))
                     asset(step['asset'],text(step['caption'],LANG))
+                    if step.get('table'):st.markdown(text(step['table'],LANG))
                     st.info(text(step['remember'],LANG))
-            st.subheader(tr('Round end and game end','回合结束与游戏结束'))
-            for sec in (game['sections'][4],game['sections'][5]):
+            st.subheader(text(game['closing_title'],LANG))
+            for sec in game['closing']:
                 st.write('**'+text(sec['title'],LANG)+'**');st.write(text(sec['text'],LANG))
         else:
             st.write(tr('Read the six short sections and two examples. You can keep this page open until you are ready.','请阅读以下6个简短部分和2个示例。准备好后再继续。'))
@@ -232,7 +233,7 @@ with st.empty().container():
                 with col:
                     asset(capture['asset'],text(capture['caption'],LANG))
                     st.caption(tr('Source: official rulebook, printed page ','来源：官方规则书，印刷页码 ')+str(capture['page']))
-        for example in (game['examples'] if gid!='azul' else []):
+        for example in ([] if game.get('walkthrough') else game['examples']):
             st.subheader(text(example['title'],LANG));asset(example['asset'],tr('AI-generated component illustration; use the text for exact rules.','AI生成的游戏组件示意图；具体规则以文字为准。'));st.write(text(example['text'],LANG))
         st.subheader(tr('Quick questions','简短答疑'))
         for faq in game['faq']:

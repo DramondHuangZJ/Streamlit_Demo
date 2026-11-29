@@ -94,5 +94,61 @@
     "bytes": 1953612,
     "sha256": "43da493d889f5b67690f8a32c4c462ff9ed554d7fa302c54de62e3f8ddf1548e",
     "type": "AI-generated bilingual full-board orientation"
+  },
+  {
+    "asset": "dragon_board_overview_en_v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2431576,
+    "sha256": "28d90f8c1e5ff93254cb5b1044d30f0684301ee2900cb988cfb5f61f7293e1b2",
+    "type": "AI-generated Dragon Castle teaching illustration"
+  },
+  {
+    "asset": "dragon_board_overview_zh_v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2235298,
+    "sha256": "69ea0aa935e046223baf23eeaacbfca21a42006af8981aba1c7e7365047c9363",
+    "type": "AI-generated Dragon Castle teaching illustration"
+  },
+  {
+    "asset": "dragon_available_step_v1.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2907857,
+    "sha256": "21faf799ee90b63ef41a219cad07a78881abddd9638d438640770e805bd81928",
+    "type": "AI-generated Dragon Castle teaching illustration"
+  },
+  {
+    "asset": "dragon_actions_step_v1.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2390608,
+    "sha256": "e7e0365ea1672d39db5fc0d58126820cd23587e468b0757c60b3f642b780d0a9",
+    "type": "AI-generated Dragon Castle teaching illustration"
+  },
+  {
+    "asset": "dragon_placement_step_v1.png",
+    "width": 1244,
+    "height": 1265,
+    "bytes": 2508401,
+    "sha256": "b3fb4ee14d712547b035c2fb75cc08b6f94378cccf70ce7242fa5552f517161d",
+    "type": "AI-generated Dragon Castle teaching illustration"
+  },
+  {
+    "asset": "dragon_consolidate_step_v1.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2955790,
+    "sha256": "091632dffff5f165af548b3af5eba0faa5974994f755593ca10e531ae98cbd54",
+    "type": "AI-generated Dragon Castle teaching illustration"
+  },
+  {
+    "asset": "dragon_shrines_step_v1.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2380767,
+    "sha256": "fef1142b40b5b9439d613841da9b7bb77817a2b937302b346ec72017f9279b45",
+    "type": "AI-generated Dragon Castle teaching illustration"
   }
 ]

@@ -6,7 +6,7 @@ The live preview is https://phd-board-game-pilot.streamlit.app . English and Sim
 | --- | --- |
 | Welcome | Neutral study purpose, provisional timing, voluntary participation, external consent/eligibility boundary and language choice. |
 | Product page | AI-rendered real-product overview, actual theme/components/player count/full-game duration, and a clearly marked experimental price scenario. |
-| Learn | Azul: five numbered illustrated cards, round/game ending, FAQ and official references. Dragon Castle: six sections and two examples. |
+| Learn | Azul: five numbered illustrated cards, round/game ending, FAQ and official references. Dragon Castle: full play-area guide and six numbered illustrated cards. |
 | Trial | Three decisions (optional in temporary quick review) using AI-rendered real-game tiles/components. No trial correctness or quiz key is displayed during the flow. |
 | Quiz | Five questions (optional in temporary quick review) on objective, permitted actions, placement, scoring and game end. Answers are revealed after final submission only. |
 | Questionnaire handoff | External-platform link with anonymous matching/game metadata, followed by a participant-reported return. Missing links have a labelled test-only preview continuation. |
@@ -70,3 +70,21 @@ The selected website screenshots use expendable QA sessions. Local resume capabi
 ## Previous-page navigation
 
 Participant pages now have **Previous page / 上一页**. Earlier pages show a review notice and a **Return to current step / 返回当前步骤** shortcut. Saved questions are disabled while reviewing; active question selections are retained as a draft when Previous is used. The first page cannot navigate further back.
+
+## Refined Dragon Castle lesson
+
+The first image orients participants to the complete shared and personal play area. Bilingual glossary cards precede six image-led steps and a countdown/end-game explanation. Labelled overview images follow the participant language; numeral-only close-ups use translated captions.
+
+![Full play area — English](../assets/dragon_board_overview_en_v1.png)
+
+![完整游戏区域——简体中文](../assets/dragon_board_overview_zh_v1.png)
+
+![Available long side](../assets/dragon_available_step_v1.png)
+
+![Alternative actions](../assets/dragon_actions_step_v1.png)
+
+![Legal placement](../assets/dragon_placement_step_v1.png)
+
+![Consolidation](../assets/dragon_consolidate_step_v1.png)
+
+![Shrine heights](../assets/dragon_shrines_step_v1.png)

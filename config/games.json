@@ -139,6 +139,26 @@
           "en": "No. This pilot uses the publisher’s recommended beginner setup.",
           "zh": "不使用。本试做采用出版商建议的新手设置。"
         }
+      },
+      {
+        "question": {
+          "en": "May I take a shrine AND a matching second tile?",
+          "zh": "能否同时取神龛和第二块匹配牌？"
+        },
+        "answer": {
+          "en": "No. Pair of Tiles and Tile and Shrine are different actions; choose one. A shrine comes from the pool only with the Tile and Shrine action.",
+          "zh": "不能。“取一对”与“牌块与神龛”是两种行动，只能选一种。只有选择“牌块与神龛”才从公共库存取神龛。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I place tiles now and build a shrine there on a later turn?",
+          "zh": "能否先合并，后续回合再补建神龛？"
+        },
+        "answer": {
+          "en": "No. You may build only immediately after consolidation and only on tiles just consolidated that turn.",
+          "zh": "不能。只能在合并后立即建造，且只能建在该回合刚合并的牌上。"
+        }
       }
     ],
     "trials": [
@@ -402,7 +422,7 @@
       }
     ],
     "id": "dragon_castle",
-    "stimulus_version": "stimuli-5-bilingual-board-draft",
+    "stimulus_version": "stimuli-6-dragon-walkthrough-draft",
     "rules_version": "rules-1-source-checked",
     "access_date": "2026-11-24",
     "price": {
@@ -429,6 +449,246 @@
           "zh": "相连牌组 · 官方规则书局部图"
         },
         "page": 6
+      }
+    ],
+    "board_overview": {
+      "title": {
+        "en": "Meet the castle and your realm",
+        "zh": "先认识公共城堡与个人领地"
+      },
+      "asset": {
+        "en": "dragon_board_overview_en_v1.png",
+        "zh": "dragon_board_overview_zh_v1.png"
+      },
+      "intro": {
+        "en": "Take tiles from the shared castle and build your own realm. You score by consolidating groups, building shrines and collecting countdown tokens. This pilot uses the beginner rules without Spirit or Dragon cards and asks for three decisions, not a full game.",
+        "zh": "从公共城堡取牌，在个人领地中建造。通过合并牌组、建造神龛和收集倒计时标记获得分数。本试做采用不含灵体或龙卡的新手规则，只需做出三项决策，并非玩完整局游戏。"
+      },
+      "caption": {
+        "en": "AI-generated play-area guide: A shared castle, B personal realm, C personal shrine supply, D countdown track. Illustrative layout and approximate decoration, not a prescribed starting castle or exact component inventory. Other players have their own realms.",
+        "zh": "AI生成的游戏区域导览：A公共城堡，B个人领地，C个人神龛库存，D倒计时轨道。布局和装饰为示意，不代表指定初始城堡或精确组件数量。其他玩家各有自己的领地。"
+      },
+      "areas": [
+        {
+          "title": {
+            "en": "A · Shared castle — take tiles here",
+            "zh": "A · 公共城堡——从这里取牌"
+          },
+          "text": {
+            "en": "The central board and its layered tiles are shared by everyone. Your first tile must come from the highest remaining floor and be available. The castle shrinks as players take tiles.",
+            "zh": "中央板及其多层牌堆由所有玩家共享。第一块牌必须取自当前最高层，且符合“可取”条件。玩家取牌后，城堡逐渐减少。"
+          },
+          "example": {
+            "en": "Do not place your collected tiles back into this shared castle.",
+            "zh": "取得的牌用于个人领地，不放回公共城堡。"
+          }
+        },
+        {
+          "title": {
+            "en": "B · Your realm — place and build",
+            "zh": "B · 个人领地——放牌与建造"
+          },
+          "text": {
+            "en": "This is your personal grid. Place collected tiles face up, create connected groups and flip those groups to form foundations. Later tiles may be stacked on those face-down foundations.",
+            "zh": "这是您的个人方格板。将取得的牌正面朝上放入，组成相连牌组，再翻成背面作为地基；以后可在这些背面牌上继续叠放。"
+          },
+          "example": {
+            "en": "The shared castle is the source; your realm is where you build.",
+            "zh": "公共城堡提供牌块，个人领地才是建造区域。"
+          }
+        },
+        {
+          "title": {
+            "en": "C · Shrine pool — roofs waiting to be built",
+            "zh": "C · 神龛库存——尚未建造的屋顶"
+          },
+          "text": {
+            "en": "Each player starts with one shrine in their personal supply. The Tile and Shrine action adds another from the general pool. A loose shrine in your supply scores nothing; it must be built legally on a tile just consolidated.",
+            "zh": "每位玩家起始有1个神龛存于个人库存。“牌块与神龛”行动可从公共库存再取1个。库存中的神龛不计分，必须合法建在刚合并的牌上。"
+          },
+          "example": {
+            "en": "In the guide, the single loose roof labelled C is your supply; the larger roof collection is the general pool.",
+            "zh": "导览图中C指向的单个散放屋顶代表个人库存，旁边较多的屋顶为公共库存。"
+          }
+        },
+        {
+          "title": {
+            "en": "D · Countdown track — the end-game action",
+            "zh": "D · 倒计时轨道——接近结束时使用"
+          },
+          "text": {
+            "en": "Only when the shared castle has ground-floor tiles alone at the start of a turn can a player choose the countdown action. The exclamation mark triggers the final round.",
+            "zh": "只有在回合开始时公共城堡仅剩底层牌，玩家才可选择倒计时行动。露出感叹号会触发最后一轮。"
+          },
+          "example": {
+            "en": "Reaching the ground floor does not instantly end the game.",
+            "zh": "只剩底层牌，并不表示游戏立即结束。"
+          }
+        }
+      ],
+      "note": {
+        "en": "Tiles are face up when their colored symbols are visible. Face-down tiles show their plain/textured backs. The illustrations simplify decoration; use the written rules for exact actions and counts.",
+        "zh": "有彩色图案的一面朝上称为正面朝上；无图案或有纹理的背面朝上称为背面朝上。图示简化装饰，具体操作和数量以文字为准。"
+      }
+    },
+    "lesson_intro": {
+      "en": "Follow one turn: take an available tile, choose ONE action, place what you kept, then check for a group.",
+      "zh": "跟随一个回合：取可取牌，选择一种行动，放置保留的牌，再检查牌组。"
+    },
+    "lesson_flow": {
+      "en": "TAKE → CHOOSE ONE ACTION → PLACE → CONSOLIDATE → OPTIONAL SHRINES",
+      "zh": "取牌 → 选择一种行动 → 放牌 → 合并牌组 → 可选建造神龛"
+    },
+    "walkthrough": [
+      {
+        "title": {
+          "en": "1 · Start with an available top-floor tile",
+          "zh": "1 · 从最高层取一块可取牌"
+        },
+        "text": {
+          "en": "Choose your first tile from the highest floor that still has tiles. It must be exposed and have at least ONE long side with no neighboring tile alongside it. A free short end alone is not enough. Taking a tile may make other tiles available.",
+          "zh": "第一块牌必须取自当前仍有牌的最高层。它必须未被上方牌覆盖，且至少一条长边没有相邻牌。只有短边空出并不够。取走一块牌后，其他牌可能变得可取。"
+        },
+        "asset": "dragon_available_step_v1.png",
+        "caption": {
+          "en": "AI illustration · 1: the upper long edge is open, so the tile is available. 2: both long edges are blocked, even though the short ends are open. The first pick must also be on the highest remaining floor.",
+          "zh": "AI示意图 · 图1：上方长边空出，因此可取。图2：两条长边均被挡住，即使短边空出也不可取。第一块还必须在当前最高层。"
+        },
+        "remember": {
+          "en": "Check BOTH conditions: highest remaining floor for the first pick, and an available long side.",
+          "zh": "同时检查：第一块在当前最高层，且至少一条长边空出。"
+        },
+        "rule_ref": "p.5"
+      },
+      {
+        "title": {
+          "en": "2 · One action option: take an identical pair",
+          "zh": "2 · 一种行动选择：取完全相同的一对"
+        },
+        "text": {
+          "en": "After the first tile, you may take a second available tile with the EXACT SAME SYMBOL. This second tile can come from any floor. In the example, two-coin Merchant matches two-coin Merchant; three-coin Merchant does not match, although both are Merchants. A blocked matching tile still cannot be taken.",
+          "zh": "取第一块后，您可再取一块图案完全相同且可取的牌。第二块可来自任意层。例如商人2只与商人2匹配；商人3虽属同类，图案却不同。图案相同但被挡住的牌也不能取。"
+        },
+        "asset": "dragon_castle_trial_v1.png",
+        "caption": {
+          "en": "AI illustration · A has two coins. B is the identical available match. C has three coins. D has two coins but both long sides are blocked.",
+          "zh": "AI示意图 · A有2枚铜钱，B图案相同且可取；C有3枚；D虽有2枚，但两条长边均被挡。"
+        },
+        "remember": {
+          "en": "For taking a pair: identical symbols. For consolidating a group later: same type. These are different tests.",
+          "zh": "取一对看“图案完全相同”；之后合并牌组看“类别相同”。两者条件不同。"
+        },
+        "rule_ref": "p.5"
+      },
+      {
+        "title": {
+          "en": "3 · OR keep one tile + shrine, OR discard for a point",
+          "zh": "3 · 或保留一块并取神龛，或弃牌得分"
+        },
+        "text": {
+          "en": "Instead of taking a pair, choose ONE alternative after your first tile. Tile and Shrine: keep that tile, take one shrine from the general pool into your personal supply, then place the tile. Discard Tile: discard the first tile face down beside your realm and take one victory point; you have no collected tile to place.",
+          "zh": "也可不取一对，而在取第一块后选择一种替代行动。“牌块与神龛”：保留该牌，从公共库存取1个神龛加入个人库存，随后放置该牌。“弃牌”：将第一块牌背面朝上弃在领地旁，并取得1分；此时没有取得的牌需要放置。"
+        },
+        "asset": "dragon_actions_step_v1.png",
+        "caption": {
+          "en": "AI illustration · 1: keep the tile and add a loose shrine to your supply. 2: discard the tile for 1 point. These are alternatives, not two actions in the same turn.",
+          "zh": "AI示意图 · 图1：保留牌块，神龛加入库存。图2：弃牌换1分。它们是替代选择，不是在同一回合连续执行。"
+        },
+        "remember": {
+          "en": "Choose ONE action: pair, tile-and-shrine, or discard. Taking a shrine does not automatically build it.",
+          "zh": "三选一：取一对、牌块与神龛、或弃牌。取得神龛不代表立即建造。"
+        },
+        "rule_ref": "p.5"
+      },
+      {
+        "title": {
+          "en": "4 · Place every tile you kept",
+          "zh": "4 · 放置所有保留的牌"
+        },
+        "text": {
+          "en": "Place your collected tiles face up in your realm. An empty grid space is legal. A face-down tile with no shrine on it is also legal and raises the new tile by one floor. Never cover a face-up tile or a shrine. Your collected tiles may be placed apart; they do not have to touch.",
+          "zh": "将本回合保留的牌正面朝上放在个人领地。可放在空格，也可叠在没有神龛的背面牌上，使新牌升高一层。不可覆盖正面牌或神龛。取得的牌可以分开放置，不必相邻。"
+        },
+        "asset": "dragon_placement_step_v1.png",
+        "caption": {
+          "en": "AI illustration · 1: empty space ✓. 2: face-down support ✓. 3: face-up support ✗. 4: a shrine cannot be covered ✗.",
+          "zh": "AI示意图 · 图1空格可放；图2背面牌上可放；图3不可覆盖正面牌；图4不可覆盖神龛。"
+        },
+        "remember": {
+          "en": "Finish placing all collected tiles before checking whether a group must consolidate.",
+          "zh": "放完本回合取得的所有牌后，再检查是否必须合并牌组。"
+        },
+        "rule_ref": "p.6"
+      },
+      {
+        "title": {
+          "en": "5 · Consolidate four or more of one type",
+          "zh": "5 · 合并至少四块同类牌"
+        },
+        "text": {
+          "en": "If your placement creates a connected group of at least FOUR face-up tiles of one type, you must flip the ENTIRE group face down and collect its points. Touching edges count; touching only at corners does not. A group can span different floors. Numbers/symbols within the type may differ: Merchant 1, 2 and 3 can belong to one Merchant group.",
+          "zh": "若放牌后形成至少4块同类正面牌相连的牌组，必须将整组翻至背面并取得对应分数。上下左右边相连才算，仅角相碰不算；牌组可跨不同层。同类别中的数字或图案可不同，例如商人1、2、3可属于同一商人组。"
+        },
+        "asset": "dragon_consolidate_step_v1.png",
+        "caption": {
+          "en": "AI illustration · 1: four edge-connected Merchant tiles with different coin counts. 2: all four flip face down; two 1-point tokens total 2 points.",
+          "zh": "AI示意图 · 图1：4块铜钱数量不同但边相连的商人牌。图2：整组翻背，取得两个1分标记，共2分。"
+        },
+        "remember": {
+          "en": "Three faction types: Merchants, Farmers, Soldiers. Three special types: Seasons, Winds, Dragons. A Merchant and a Farmer do not share a type.",
+          "zh": "普通阵营有商人、农民、士兵三类；特殊牌有季节、风、龙三类。商人与农民不属于同一类别。"
+        },
+        "rule_ref": "p.6",
+        "table": {
+          "en": "| Tiles in group | Points now |\n| --- | --- |\n| 4 | 2 |\n| 5 | 3 |\n| 6 | 5 |\n| 7 | 6 |\n| 8 | 8 |\n| Each tile beyond 8 | +1 |",
+          "zh": "| 牌组块数 | 立即得分 |\n| --- | --- |\n| 4 | 2 |\n| 5 | 3 |\n| 6 | 5 |\n| 7 | 6 |\n| 8 | 8 |\n| 超过8块，每多1块 | +1 |"
+        }
+      },
+      {
+        "title": {
+          "en": "6 · Build shrines now; score their height at game end",
+          "zh": "6 · 此时建神龛，结束时按高度计分"
+        },
+        "text": {
+          "en": "Immediately after consolidating, you may use shrines from your personal supply on tiles you JUST flipped: up to ONE shrine for a faction group, or TWO for a special group. At most one shrine per tile. Consolidating Dragons also gives +1 point now. Built shrines score at game end: floor 1 = 1 point, floor 2 = 2 points, floor 3 or higher = 3 points each.",
+          "zh": "合并后，可立即使用个人库存神龛，放在本次刚翻背的牌上：普通阵营组最多1个，特殊牌组最多2个，每块牌最多1个。合并龙组还立即额外得1分。已建神龛在游戏结束时按高度计分：第1层值1分，第2层值2分，第3层及以上每个值3分。"
+        },
+        "asset": "dragon_shrines_step_v1.png",
+        "caption": {
+          "en": "AI illustration · Three separate examples: a shrine on one tile scores 1, on two stacked tiles scores 2, on three stacked tiles scores 3 at game end.",
+          "zh": "AI示意图 · 三个独立示例：神龛位于1层、2层、3层牌堆上，结束时分别得1、2、3分。"
+        },
+        "remember": {
+          "en": "Do not build later on an old consolidated tile. A built shrine blocks future tiles above it, so height must be prepared before building.",
+          "zh": "不能以后再在旧的合并牌上补建神龛。已建神龛会阻止继续叠牌，因此须先准备好高度。"
+        },
+        "rule_ref": "p.7"
+      }
+    ],
+    "closing_title": {
+      "en": "When does the game end?",
+      "zh": "游戏何时结束？"
+    },
+    "closing": [
+      {
+        "title": {
+          "en": "Only the ground floor remains",
+          "zh": "只剩底层牌时"
+        },
+        "text": {
+          "en": "If the shared castle has only ground-floor tiles at the START of your turn, a fourth action becomes available: Summon the Dragon. Take one token from the rightmost occupied countdown space; each token is worth 2 points at game end. You may still choose a regular action. If the castle has no tiles left, you must take the countdown action.",
+          "zh": "若回合开始时公共城堡只剩底层牌，可选择第四种行动“召唤神龙”：从倒计时轨道最右侧仍有标记的位置取1个，每个标记在游戏结束时值2分。您仍可选择普通行动；若城堡已无牌，则必须执行倒计时行动。"
+        }
+      },
+      {
+        "title": {
+          "en": "Exclamation mark → final round → total points",
+          "zh": "感叹号 → 最后一轮 → 合计分数"
+        },
+        "text": {
+          "en": "Revealing the exclamation mark triggers the final round. Continue until the player immediately before the First Player has completed their next turn, so everyone has had equal turns. Add collected victory-point tokens, built-shrine points and countdown-token points. Most points wins. The pilot omits Spirit and Dragon cards.",
+          "zh": "露出感叹号后触发最后一轮。继续轮流，直到起始玩家前一位玩家完成其下一回合，使所有人的总回合数相同。将分数标记、已建神龛分数和倒计时标记分数相加，总分最多者获胜。本试做不使用灵体和龙卡。"
+        }
       }
     ]
   },
@@ -1026,6 +1286,42 @@
         "en": "The score track across the TOP records points. It is separate from the wall and from the floor penalties.",
         "zh": "顶部计分轨道用于记录分数；它与墙面及地板扣分区是不同区域。"
       }
-    }
+    },
+    "lesson_intro": {
+      "en": "Follow one turn from choosing tiles to placing them. Wall tiling happens later, after all shared tiles have been taken.",
+      "zh": "跟随一个回合，了解如何选砖及放砖。公共瓷砖全部取完后，才进入铺墙阶段。"
+    },
+    "lesson_flow": {
+      "en": "CHOOSE → PLACE · repeat turns → TILE THE WALL → SCORE",
+      "zh": "选砖 → 放砖 · 轮流重复 → 铺墙 → 计分"
+    },
+    "closing_title": {
+      "en": "Round end and game end",
+      "zh": "回合结束与游戏结束"
+    },
+    "closing": [
+      {
+        "title": {
+          "en": "Floor and bonuses",
+          "zh": "地板扣分与奖励"
+        },
+        "text": {
+          "en": "Floor spaces impose their printed penalties, but the score never drops below zero. Remove the other tiles from completed pattern lines; keep incomplete lines. At game end, each complete wall row adds two points, each complete column seven, and all five tiles of one color ten.",
+          "zh": "地板行按格上标示扣分，但总分不低于0。移走已完成图案行的其余瓷砖；未完成行保留。游戏结束时，墙面每个完整横行加2分，每个完整竖列加7分，每种颜色放齐5块加10分。"
+        },
+        "rule_ref": "printed p.5"
+      },
+      {
+        "title": {
+          "en": "Ending the game",
+          "zh": "游戏结束"
+        },
+        "text": {
+          "en": "If no wall row is complete, refill displays and play another round. The game ends after the wall-tiling phase in which any player completes a horizontal wall row of five tiles. Add the end bonuses. The highest total wins; completed rows break a tied score.",
+          "zh": "若墙面仍没有完整横行，补充展示盘并进行下一轮。任意玩家完成一条5块瓷砖的墙面横行后，该轮铺墙阶段结束即结束游戏。加入结束奖励，总分最高者获胜；同分时完整横行较多者胜。"
+        },
+        "rule_ref": "printed p.5"
+      }
+    ]
   }
 }

@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 ROOT=Path(__file__).resolve().parents[1]
 GAMES=json.loads((ROOT/'config/games.json').read_text())
-APP_VERSION='pilot-1.2.1'
+APP_VERSION='pilot-1.3.0'
 PROTOCOL_VERSION='external-survey-no-break-2'
 
 def reload_materials():

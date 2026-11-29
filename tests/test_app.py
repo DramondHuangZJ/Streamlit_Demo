@@ -173,3 +173,32 @@ def test_previous_page_preserves_progress_saved_answers_and_drafts(tmp_path,monk
     a.button[0].click().run()  # debrief again, no resubmission
     assert not a.exception and store.participant(pid)==completed
     assert store.rows('page_timings',True)==timings
+
+@pytest.mark.parametrize('language,lang,heading',[
+    ('English','en','Meet the castle and your realm'),
+    ('简体中文','zh','先认识公共城堡与个人领地'),
+])
+def test_dragon_illustrated_lesson_and_label_language(tmp_path,monkeypatch,language,lang,heading):
+    import streamlit as st
+    seen=[];original_image=st.image
+    def capture_image(image,*args,**kwargs):
+        seen.append(Path(str(image)).name)
+        return original_image(image,*args,**kwargs)
+    monkeypatch.setattr(st,'image',capture_image)
+    monkeypatch.setenv('PILOT_DB_PATH',str(tmp_path/'dragon-lesson.sqlite3'))
+    monkeypatch.setenv('PILOT_MODE','preview');monkeypatch.setenv('PILOT_TEST_ORDER','dragon_castle,azul')
+    a=AppTest.from_file(str(APP)).run();a.radio[0].set_value(language).run();a.button[0].click().run()
+    seen.clear();a.button[0].click().run()
+    assert not a.exception
+    headings=[h.value for h in a.subheader]
+    assert heading in headings
+    assert all(any(h.startswith(str(i)+' ·') for h in headings) for i in range(1,7))
+    assert headings.index(heading)<next(i for i,h in enumerate(headings) if h.startswith('1 ·'))
+    assert f'dragon_board_overview_{lang}_v1.png' in seen
+    other='zh' if lang=='en' else 'en';assert f'dragon_board_overview_{other}_v1.png' not in seen
+    expected={'dragon_available_step_v1.png','dragon_castle_trial_v1.png','dragon_actions_step_v1.png',
+              'dragon_placement_step_v1.png','dragon_consolidate_step_v1.png','dragon_shrines_step_v1.png'}
+    assert expected.issubset(seen)
+    assert 'dragon_castle_scoring_v1.png' not in seen  # superseded standalone example is not duplicated
+    assert any(('| 6 | 5 |' in m.value and '| 8 | 8 |' in m.value) for m in a.markdown)
+    assert not a.button(key='previous_page').disabled

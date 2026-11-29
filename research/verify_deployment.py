@@ -60,7 +60,7 @@ def verify():
   assert ('test sessions only' in c.text() or '仅供测试' in c.text()), 'Refusing to exercise a collection app'
   radio=next(e.radio for e in c.elements if e.HasField('radio'))
   c.run([(radio.id,'string_value','English' if lang=='en' else '简体中文'),(c.button().id,'trigger_value',True)])
-  visited=[];board_verified=False;previous_checks=0
+  visited=[];board_verified=False;dragon_verified=False;previous_checks=0
   for i in range(15):
    headings=[e.heading.body for e in c.elements if e.HasField('heading')]
    text=c.text();visited.append(headings)
@@ -76,8 +76,26 @@ def verify():
        media.append(hashlib.sha256(r.content).hexdigest())
     assert expected_hash in media, 'Wrong or missing language-specific full board'
     board_verified=True
+   if ('Meet the castle and your realm' if lang=='en' else '先认识公共城堡与个人领地') in text:
+    names=[f'dragon_board_overview_{lang}_v1.png','dragon_available_step_v1.png',
+           'dragon_castle_trial_v1.png','dragon_actions_step_v1.png','dragon_placement_step_v1.png',
+           'dragon_consolidate_step_v1.png','dragon_shrines_step_v1.png']
+    expected_hashes=set()
+    for name in names:
+     data=(ROOT/'assets'/name).read_bytes()
+     expected_hashes.add(hashlib.sha256(_ensure_image_size_and_format(data,LayoutConfig(width='stretch'),_validate_image_format_string(data,'auto'))).hexdigest())
+    hosted_hashes=set()
+    for e in c.elements:
+     if e.HasField('imgs'):
+      for im in e.imgs.imgs:
+       r=c.http.get(urljoin(BASE+'~/+/',im.url.lstrip('/')),timeout=25);r.raise_for_status()
+       assert r.headers.get('content-type','').startswith('image/'), 'Dragon media failed to load'
+       hosted_hashes.add(hashlib.sha256(r.content).hexdigest())
+    assert expected_hashes.issubset(hosted_hashes), 'Missing or outdated Dragon lesson illustrations'
+    assert all(any(h.startswith(str(n)+' ·') for h in headings) for n in range(1,7))
+    dragon_verified=True
    if ('Your website session is complete.' if lang=='en' else '您的网站体验已完成。') in text:
-    assert board_verified
+    assert board_verified and dragon_verified, 'Both updated illustrated lessons must be exercised'
     # Reconnect using the opaque capability without exposing it in logs/results.
     token_query=c.query;c.close();c=Client();c.query=token_query;c.run()
     assert ('Your website session is complete.' if lang=='en' else '您的网站体验已完成。') in c.text()
@@ -86,7 +104,7 @@ def verify():
     assert ('Your website session is complete.' if lang=='en' else '您的网站体验已完成。') in c.text()
     previous_checks+=1
     assert previous_checks>=11, 'Deployment did not expose Previous on every participant page'
-    results.append({'language':lang,'stages_visited':len(visited),'all_questions_blank':True,'completed':True,'resume_verified':True,'board_language_and_image_bytes_verified':True,'previous_page_round_trips':previous_checks,'headings':visited})
+    results.append({'language':lang,'stages_visited':len(visited),'all_questions_blank':True,'completed':True,'resume_verified':True,'board_language_and_image_bytes_verified':True,'dragon_lesson_and_seven_images_verified':True,'previous_page_round_trips':previous_checks,'headings':visited})
     print(lang,'LIVE PASS: complete flow, previous-page navigation, blank answers, board media, resume',flush=True)
     break
    previous_label='Previous page' if lang=='en' else '上一页'
