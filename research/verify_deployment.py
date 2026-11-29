@@ -85,11 +85,13 @@ def verify():
     c.click()
     assert ('Your website session is complete.' if lang=='en' else '您的网站体验已完成。') in c.text()
     previous_checks+=1
+    assert previous_checks>=11, 'Deployment did not expose Previous on every participant page'
     results.append({'language':lang,'stages_visited':len(visited),'all_questions_blank':True,'completed':True,'resume_verified':True,'board_language_and_image_bytes_verified':True,'previous_page_round_trips':previous_checks,'headings':visited})
     print(lang,'LIVE PASS: complete flow, previous-page navigation, blank answers, board media, resume',flush=True)
     break
    previous_label='Previous page' if lang=='en' else '上一页'
    previous=next((e.button for e in c.elements if e.HasField('button') and e.button.label==previous_label),None)
+   if c.page():assert previous is not None, 'Previous button is missing from the deployed page'
    if previous is not None and not previous.disabled:
     current_page=c.page();current_action=c.button().label
     c.click_label(previous_label)
