@@ -1,3 +1,15 @@
+# Dragon Castle illustrated lesson verification · 29 November 2026
+
+Application `pilot-1.3.0`, Dragon Castle stimulus `stimuli-6-dragon-walkthrough-draft` (Azul remains version 5). The lesson begins with a full play-area orientation in English/Simplified Chinese, four component-area definitions and a face-up/face-down note. Six numbered image cards explain available tiles, identical pairs, mutually exclusive alternatives, placement, mandatory consolidation and immediate shrine building. A complete consolidation score table and countdown/end-game explanation follow. The original trial and quiz items/keys are unchanged.
+
+**30 local tests pass.** New language-specific UI cases check the correct overview file, all six headings and their order, every step illustration, the scoring table and Previous availability. Both orders, strict/quick-review flows, previous-page/draft behavior and hot-module-refresh regression coverage continue to pass. All 19 manifest images were opened/verified and their hashes checked. Seven new images were inspected directly; the action illustration was corrected to place the unbuilt shrine off-grid in supply.
+
+After application commit `40dd917` was pushed, full live sessions passed in English and Simplified Chinese. The hosted API check requires the new Dragon lesson heading and all six steps, fetches every displayed lesson image, and verifies all seven expected image contents against locally prepared Streamlit media bytes. It also checks Azul's correct board media, eleven Previous/forward round trips per language, blank answers, both game handoffs, final debrief and completed-session resume. Results are in `live-verification.json`; no bearer capabilities or cookies are included. This verifies deployed execution/media delivery through the actual Streamlit session API, not a fresh native-browser layout inspection or real external-questionnaire completion.
+
+Primary rules were rechecked against the publisher-linked English rulebook pp.3, 5–7 and 9, including the visual scoring chart. The full-scene artwork is labelled an approximate orientation rather than an exact starting layout/inventory. Reading effort and image exposure between the games still need researcher review before recruitment.
+
+---
+
 # Previous-page navigation verification · 29 November 2026
 
 Added bilingual Previous page / 上一页 and Return to current step / 返回当前步骤 controls. Review uses an in-memory page cursor rather than rewinding the database. Saved responses are displayed read-only, handoffs are not recreated, and revisiting completion does not finalize a second time. The Previous submit button inside task forms keeps unfinished choices in an in-memory draft, restored on return.

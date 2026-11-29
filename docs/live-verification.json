@@ -1,7 +1,7 @@
 {
   "method": "deployed Streamlit WebSocket API and HTTP image fetch",
   "app_url": "https://phd-board-game-pilot.streamlit.app/",
-  "verified_at": "2026-11-29T08:53:06.227544+00:00",
+  "verified_at": "2026-11-29T09:16:59.489382+00:00",
   "sessions": [
     {
       "language": "en",
@@ -10,6 +10,7 @@
       "completed": true,
       "resume_verified": true,
       "board_language_and_image_bytes_verified": true,
+      "dragon_lesson_and_seven_images_verified": true,
       "previous_page_round_trips": 11,
       "headings": [
         [
@@ -23,14 +24,18 @@
         ],
         [
           "Dragon Castle",
-          "Goal and pilot setup",
-          "Choose an action",
-          "Place the tiles",
-          "Groups and points",
-          "Shrines",
-          "Ending the game",
-          "Example 1 · matching pieces",
-          "Example 2 · a group of four",
+          "Meet the castle and your realm",
+          "A · Shared castle — take tiles here",
+          "B · Your realm — place and build",
+          "C · Shrine pool — roofs waiting to be built",
+          "D · Countdown track — the end-game action",
+          "1 · Start with an available top-floor tile",
+          "2 · One action option: take an identical pair",
+          "3 · OR keep one tile + shrine, OR discard for a point",
+          "4 · Place every tile you kept",
+          "5 · Consolidate four or more of one type",
+          "6 · Build shrines now; score their height at game end",
+          "When does the game end?",
           "Quick questions"
         ],
         [
@@ -93,6 +98,7 @@
       "completed": true,
       "resume_verified": true,
       "board_language_and_image_bytes_verified": true,
+      "dragon_lesson_and_seven_images_verified": true,
       "previous_page_round_trips": 11,
       "headings": [
         [
@@ -133,14 +139,18 @@
         ],
         [
           "Dragon Castle",
-          "目标与试做设置",
-          "选择行动",
-          "放置牌块",
-          "牌组与分数",
-          "神龛",
-          "游戏结束",
-          "示例1 · 匹配牌块",
-          "示例2 · 四块牌组",
+          "先认识公共城堡与个人领地",
+          "A · 公共城堡——从这里取牌",
+          "B · 个人领地——放牌与建造",
+          "C · 神龛库存——尚未建造的屋顶",
+          "D · 倒计时轨道——接近结束时使用",
+          "1 · 从最高层取一块可取牌",
+          "2 · 一种行动选择：取完全相同的一对",
+          "3 · 或保留一块并取神龛，或弃牌得分",
+          "4 · 放置所有保留的牌",
+          "5 · 合并至少四块同类牌",
+          "6 · 此时建神龛，结束时按高度计分",
+          "游戏何时结束？",
           "简短答疑"
         ],
         [
@@ -166,6 +176,6 @@
       ]
     }
   ],
-  "tested_application_commit": "7e4195ae191b3454a81297bb2a62aa21a6df8fe7",
+  "tested_application_commit": "40dd917413f18e470e2aa4660016c6f3c24cfa39",
   "browser_layout_inspection": false
 }
