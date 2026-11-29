@@ -25,7 +25,7 @@ LANG=('en' if st.session_state.get('language_choice')=='English' else st.session
 def tr(en,zh): return zh if LANG=='zh' else en
 
 def asset(name,caption):
-    p=ROOT/'assets'/name
+    p=ROOT/'assets'/text(name,LANG)
     if p.is_file(): st.image(str(p),width='stretch')
     else:
         st.info(tr('Illustration unavailable. Please use the complete text description below.','图示暂不可用，请阅读下方完整文字说明。'))
@@ -176,6 +176,16 @@ with st.empty().container():
         next_button(stage,tr('Learn the rules','学习规则'))
     elif kind=='learn':
         if gid=='azul':
+            overview=game['board_overview']
+            st.subheader(text(overview['title'],LANG))
+            st.write(text(overview['intro'],LANG))
+            asset(overview['asset'],text(overview['caption'],LANG))
+            for area in overview['areas']:
+                with st.container(border=True):
+                    st.subheader(text(area['title'],LANG))
+                    st.write(text(area['text'],LANG))
+                    st.caption(text(area['example'],LANG))
+            st.caption(text(overview['score_track'],LANG))
             st.write(tr('Follow one turn from choosing tiles to placing them. Wall tiling happens later, after all shared tiles have been taken.','跟随一个回合，了解如何选砖及放砖。公共瓷砖全部取完后，才进入铺墙阶段。'))
             st.info(tr('CHOOSE → PLACE · repeat turns → TILE THE WALL → SCORE','选砖 → 放砖 · 轮流重复 → 铺墙 → 计分'))
             for step in game['walkthrough']:

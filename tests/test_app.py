@@ -73,3 +73,29 @@ def test_quick_review_all_questions_blank_reaches_debrief(tmp_path,monkeypatch,o
     assert not store.rows('trial_responses',True) and not store.rows('comprehension_responses',True)
     assert len([e for e in store.rows('events',True) if e['event_type']=='quick_review_skipped'])==4
     assert all(r['quiz_accuracy'] is None for r in store.rows('game_sessions',True))
+
+@pytest.mark.parametrize('language,lang,heading',[
+    ('English','en','Meet your full player board'),
+    ('简体中文','zh','先认识完整玩家板'),
+])
+def test_azul_full_board_and_definitions_follow_language(tmp_path,monkeypatch,language,lang,heading):
+    import streamlit as st
+    seen=[];original_image=st.image
+    def capture_image(image,*args,**kwargs):
+        seen.append(str(image))
+        return original_image(image,*args,**kwargs)
+    monkeypatch.setattr(st,'image',capture_image)
+    monkeypatch.setenv('PILOT_DB_PATH',str(tmp_path/'board.sqlite3'))
+    monkeypatch.setenv('PILOT_MODE','preview')
+    monkeypatch.setenv('PILOT_TEST_ORDER','azul,dragon_castle')
+    a=AppTest.from_file(str(APP)).run();a.radio[0].set_value(language).run()
+    a.button[0].click().run();seen.clear();a.button[0].click().run()
+    assert not a.exception
+    assert any(h.value==heading for h in a.subheader)
+    assert any(p.endswith(f'azul_board_overview_{lang}_v1.png') for p in seen)
+    other='zh' if lang=='en' else 'en'
+    assert not any(p.endswith(f'azul_board_overview_{other}_v1.png') for p in seen)
+    expected=['A · Pattern lines','B · Wall','C · Floor line'] if lang=='en' else ['A · 图案行','B · 墙面','C · 地板行']
+    for label in expected:assert any(h.value.startswith(label) for h in a.subheader)
+    headings=[h.value for h in a.subheader]
+    assert headings.index(heading)<next(i for i,h in enumerate(headings) if h.startswith('1 ·'))

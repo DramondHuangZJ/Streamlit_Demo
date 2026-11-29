@@ -13,6 +13,14 @@ The live preview is https://phd-board-game-pilot.streamlit.app . English and Sim
 | Second game | The same product/learning/trial/quiz/handoff structure in the assigned counterbalanced order. |
 | Finalization and debrief | Save the website completion once, explain the pilot purpose and optionally inspect task answers and official sources. |
 
+## Full player board · English and Simplified Chinese
+
+The full board appears before the move instructions. Three glossary cards explain pattern lines (temporary preparation), the wall (permanent scored placements) and the floor line (penalties); each has an example. A fourth note identifies the score track.
+
+![English full board](../assets/azul_board_overview_en_v1.png)
+
+![简体中文完整玩家板](../assets/azul_board_overview_zh_v1.png)
+
 ## New Azul teaching images · 29 November
 
 The lesson now groups bilingual explanations and reminders in five numbered cards. Quick review allows blank/partial trial and quiz submissions, with no inter-game break.

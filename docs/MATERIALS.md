@@ -39,3 +39,6 @@ Both games retain three trial decisions and five comprehension questions. On 29 
 The CNY 299 displayed scenario is a matched experimental placeholder, not a verified current price. Source URLs, rule sections and keys are stored in the versioned configuration. All ten quiz items have a single documented answer; responses are retained at item level. The Dragon Castle end-condition key follows the detailed countdown rule rather than the publisher product blurb's abbreviated description.
 
 See `IMAGE_PROMPTS.md` and `TILE_IMAGE_PROMPTS.md` for generation prompts and `RESEARCHER_CHECKLIST.md` for required material reviews.
+
+
+The full-board orientation added later on 29 November appears before the Azul walkthrough. It uses separate English and Simplified Chinese generated images with A/B/C area callouts, a score-track label and complete visible board edges. Definitions explain temporary pattern lines, permanent wall placements and penalized floor pieces. Captions distinguish flat printed colors from placed tiles. Instructional labels in future generated images require both language versions; brand names and numeral-only diagrams may be shared.

@@ -78,5 +78,21 @@
     "bytes": 2927494,
     "sha256": "a779e0a5197de61faddc87ade3b7da964834f1206ac4ff75d32a4ef3fd42a5b0",
     "type": "AI-generated instructional rendering"
+  },
+  {
+    "asset": "azul_board_overview_en_v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2003316,
+    "sha256": "07b03c6045ead0a1f30f1a2a6cec116cd2ba0bf0ae40387b147e365b147fe94d",
+    "type": "AI-generated bilingual full-board orientation"
+  },
+  {
+    "asset": "azul_board_overview_zh_v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1953612,
+    "sha256": "43da493d889f5b67690f8a32c4c462ff9ed554d7fa302c54de62e3f8ddf1548e",
+    "type": "AI-generated bilingual full-board orientation"
   }
 ]

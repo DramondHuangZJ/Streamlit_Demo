@@ -1,3 +1,11 @@
+# Full-board orientation update · 29 November 2026
+
+App `pilot-1.2.1`, stimulus `stimuli-5-bilingual-board-draft`. Azul now begins with a full, uncropped colored-side player-board rendering and three area definitions covering location, purpose and an example. English and Simplified Chinese image variants are selected by participant language; the score track is identified separately. The existing move walkthrough follows. Temporary quick review and the no-break flow are retained.
+
+All **25 tests pass**, including two new UI cases verifying the language-specific board filename, all three glossary headings and placement before move examples. Final images were visually checked for board geometry, region labels and floor penalties. Native Chrome was not rechecked for this update; this evidence consists of image inspection and automated Streamlit UI tests.
+
+---
+
 # Verification update · 29 November 2026
 
 Version `pilot-1.2.0` / `external-survey-no-break-2` / `stimuli-4-azul-walkthrough-draft`. The timed break is removed. Quick review is enabled by default in preview only; all trial/quiz items may be blank or partial. Missing items are not imputed, partial accuracy stays NULL, and skipped item codes are logged. Collection rejects quick review and strict preview can be restored with `PILOT_QUICK_REVIEW=false`.

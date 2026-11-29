@@ -402,7 +402,7 @@
       }
     ],
     "id": "dragon_castle",
-    "stimulus_version": "stimuli-4-azul-walkthrough-draft",
+    "stimulus_version": "stimuli-5-bilingual-board-draft",
     "rules_version": "rules-1-source-checked",
     "access_date": "2026-11-24",
     "price": {
@@ -835,7 +835,7 @@
       }
     ],
     "id": "azul",
-    "stimulus_version": "stimuli-4-azul-walkthrough-draft",
+    "stimulus_version": "stimuli-5-bilingual-board-draft",
     "rules_version": "rules-1-source-checked",
     "access_date": "2026-11-24",
     "price": {
@@ -871,8 +871,8 @@
           "zh": "1 · 从一个工厂展示盘选砖"
         },
         "text": {
-          "en": "Your goal is the most points. Use the standard colored wall: pattern lines on the left hold 1–5 tiles; the wall is on the right; the floor is below. On a turn, choose one color from ONE factory and take ALL its tiles of that color. Move every other tile on that factory to the shared center.",
-          "zh": "目标是获得最多分数。使用标准彩色面：左侧图案行容量为1至5块，右侧为墙面，下方为地板行。每次从一个工厂展示盘选择一种颜色，取走该盘该颜色的全部砖，其余瓷砖移至公共中央。"
+          "en": "Your goal is the most points. On a turn, choose one color from ONE factory and take ALL its tiles of that color. Move every other tile on that factory to the shared center.",
+          "zh": "目标是获得最多分数。每次从一个工厂展示盘选择一种颜色，取走该盘该颜色的全部砖，其余瓷砖移至公共中央。"
         },
         "asset": "azul_factory_step_v1.png",
         "caption": {
@@ -960,6 +960,72 @@
           "zh": "随后按地板格扣分：−1、−1、−2、−2、−2、−3、−3。起始标记也占扣分格；总分最低为0。"
         }
       }
-    ]
+    ],
+    "board_overview": {
+      "title": {
+        "en": "Meet your full player board",
+        "zh": "先认识完整玩家板"
+      },
+      "asset": {
+        "en": "azul_board_overview_en_v1.png",
+        "zh": "azul_board_overview_zh_v1.png"
+      },
+      "caption": {
+        "en": "AI-generated full-board orientation guide based on the official colored-side board. A = pattern lines; B = wall; C = floor line. All wall colors shown here are printed spaces, not placed tiles.",
+        "zh": "根据官方彩色面玩家板生成的AI完整板面导览。A＝图案行；B＝墙面；C＝地板行。图中墙面的颜色均为印刷空位，尚未放上实体瓷砖。"
+      },
+      "intro": {
+        "en": "Each player has their own board. Factory displays and the shared center sit outside it. First find the three areas labelled A, B and C, then follow the illustrated moves below.",
+        "zh": "每位玩家有自己的玩家板。工厂展示盘和公共中央位于板外。请先找到图中A、B、C三个区域，再阅读下方的操作示例。"
+      },
+      "areas": [
+        {
+          "title": {
+            "en": "A · Pattern lines — prepare tiles",
+            "zh": "A · 图案行——暂存并凑齐瓷砖"
+          },
+          "text": {
+            "en": "The five stepped rows on the LEFT are pattern lines. From top to bottom they hold 1, 2, 3, 4 and 5 tiles. After choosing tiles, place them in ONE line, filling from right to left. A line holds only one color, and that color must not already be placed in its corresponding wall row. A full line is ready to send one tile to the wall when drafting ends; incomplete lines stay for the next round.",
+            "zh": "左侧呈阶梯状的5行称为图案行，从上到下分别容纳1、2、3、4、5块砖。选砖后，将瓷砖放在同一个图案行，从右向左填入。每行只能有一种颜色，且对应墙面行不能已放有该颜色。填满的行在取砖阶段结束后可移1块砖至墙面；未满行保留至下一轮。"
+          },
+          "example": {
+            "en": "Example: two blue tiles completely fill the second pattern line. They wait there until all factories and the center are empty.",
+            "zh": "例如：2块蓝砖可填满第2图案行；须等所有展示盘和中央取空后，才进入铺墙。"
+          }
+        },
+        {
+          "title": {
+            "en": "B · Wall — build your permanent design",
+            "zh": "B · 墙面——铺出保留的图案"
+          },
+          "text": {
+            "en": "The colored 5 × 5 grid on the RIGHT is the wall. Each pattern line corresponds to the wall row directly beside it. During wall tiling, move ONE tile from each complete pattern line to the matching printed color in that same row. Score the placed tile; the other tiles from that complete line go to the box lid. Wall tiles remain in place for later rounds. Printed colors are empty targets, not tiles already placed.",
+            "zh": "右侧彩色5×5格称为墙面。每个图案行对应其右侧同一横行。铺墙阶段，从每个已填满图案行移1块砖到对应墙面行的同色印刷格，并为其计分；该图案行其余砖移入盒盖。墙砖会留在板上供后续回合继续发展。印刷颜色只是待填目标，不代表已放砖。"
+          },
+          "example": {
+            "en": "Example: a completed second pattern line sends one blue tile to the blue space in the second wall row.",
+            "zh": "例如：已填满的第2图案行，将1块蓝砖移至第2墙面行的蓝色格。"
+          }
+        },
+        {
+          "title": {
+            "en": "C · Floor line — tiles that cost points",
+            "zh": "C · 地板行——产生扣分的区域"
+          },
+          "text": {
+            "en": "The seven spaces along the BOTTOM are the floor line. Tiles you cannot or choose not to place in a pattern line go here from left to right. The first player to take from the center also puts the starting-player marker here. At round end, occupied spaces cost −1, −1, −2, −2, −2, −3 and −3 points, but your total cannot fall below zero. Clear floor tiles into the box lid afterwards; keep the starting-player marker in front of you.",
+            "zh": "底部7个格称为地板行。无法放入或您选择不放入图案行的瓷砖，从左向右放在这里。该轮首次从中央取砖的人，还需把起始玩家标记放入此处。回合结束时，已占用格依次扣1、1、2、2、2、3、3分，但总分不低于0。结算后，地板瓷砖移入盒盖；起始玩家标记则留在自己面前。"
+          },
+          "example": {
+            "en": "Example: three blue tiles chosen for an empty two-space line leave one extra tile on the floor. If it is the only floor piece, it costs 1 point.",
+            "zh": "例如：取3块蓝砖放入空的两格图案行，多出的1块进入地板。若地板只有这1块，则扣1分。"
+          }
+        }
+      ],
+      "score_track": {
+        "en": "The score track across the TOP records points. It is separate from the wall and from the floor penalties.",
+        "zh": "顶部计分轨道用于记录分数；它与墙面及地板扣分区是不同区域。"
+      }
+    }
   }
 }
