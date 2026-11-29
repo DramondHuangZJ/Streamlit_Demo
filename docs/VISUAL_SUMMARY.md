@@ -66,3 +66,7 @@ All primary game-component illustrations use high-quality AI renderings based on
 ![Azul isolated wall tile](../assets/azul_scoring_v1.png)
 
 The selected website screenshots use expendable QA sessions. Local resume capabilities in released screenshots are invalidated before publication; no live Cloud session URL is released as a screenshot. Earlier schematic-era captures are retained only in the ignored research QA archive, not as final product-page examples.
+
+## Previous-page navigation
+
+Participant pages now have **Previous page / 上一页**. Earlier pages show a review notice and a **Return to current step / 返回当前步骤** shortcut. Saved questions are disabled while reviewing; active question selections are retained as a draft when Previous is used. The first page cannot navigate further back.

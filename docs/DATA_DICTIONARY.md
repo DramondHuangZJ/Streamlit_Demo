@@ -52,3 +52,7 @@ Scale means require every item; incomplete scales remain missing. Raw values are
 ## Interpretation
 
 Task diagnostics are stimulus-validation and website-usability evidence. Dashboard paired differences are Azul minus Dragon Castle with 95% Student-t confidence intervals when at least two complete pairs exist. Accuracy is bounded 0–1; small samples need cautious interpretation. The proposed practical accuracy bound is ±0.10, not a validated/preregistered equivalence criterion. Proposed bounds for seven-point ancillary ratings are ±0.5 scale points, requiring substantive researcher approval before recruitment. No p-value, automatic exclusion, deletion or declaration of equivalence is implemented. Cultural distance, fluency, novelty and intention are absent until external data are joined.
+
+## Previous-page review
+
+The browser session keeps an optional `review_page_index` and in-memory task drafts. These are not database columns. The database `page_index` remains the furthest saved step; navigation only selects visited pages for read-only review. Saved responses, handoffs, completion timestamps and page timings are not rewritten by navigation. Active-step elapsed time includes time spent reviewing. Draft answers survive backward/forward navigation within the live browser session but are not durable until submitted.

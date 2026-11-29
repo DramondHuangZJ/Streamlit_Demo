@@ -125,3 +125,51 @@ def test_hot_update_reloads_cached_storage_before_callbacks(tmp_path,monkeypatch
     current_store_type=storage.Store
     refresh_runtime()
     assert storage.Store is current_store_type  # unchanged sources are not reloaded
+
+@pytest.mark.parametrize('language,lang',[('English','en'),('简体中文','zh')])
+def test_previous_page_preserves_progress_saved_answers_and_drafts(tmp_path,monkeypatch,language,lang):
+    db=tmp_path/'previous.sqlite3'
+    monkeypatch.setenv('PILOT_DB_PATH',str(db));monkeypatch.setenv('PILOT_MODE','preview')
+    monkeypatch.setenv('PILOT_QUICK_REVIEW','true');monkeypatch.setenv('PILOT_TEST_ORDER','azul,dragon_castle')
+    a=AppTest.from_file(str(APP)).run();a.radio[0].set_value(language).run();a.button[0].click().run()
+    store=Store(db);pid=a.session_state['participant_id']
+    assert a.button(key='previous_page').disabled
+    a.button[0].click().run()  # learn
+    timings=store.rows('page_timings',True)
+    a.button(key='previous_page').click().run()  # product review
+    assert not a.exception and store.stage(store.participant(pid))=='learn:azul'
+    assert a.button(key='previous_page').disabled
+    a.button[0].click().run()  # return forward to learn, without saving another transition
+    assert store.rows('page_timings',True)==timings
+    a.button[0].click().run()  # trial
+    q=GAMES['azul']['trials'][0]
+    a.radio(key=q['code']).set_value(q['answer'])
+    a.button(key='previous_page').click().run()  # submit draft, review learn
+    assert not a.exception and store.stage(store.participant(pid))=='trial:azul'
+    assert not store.rows('trial_responses',True)
+    a.button(key='return_current').click().run()
+    assert a.radio(key=q['code']).value==q['answer']
+    for q in GAMES['azul']['trials']:a.radio(key=q['code']).set_value(q['answer'])
+    a.button[0].click().run()  # quiz
+    saved=store.rows('trial_responses',True);timings=store.rows('page_timings',True)
+    a.button(key='previous_page').click().run()  # trial review
+    assert not a.exception and all(r.disabled for r in a.radio)
+    for q in GAMES['azul']['trials']:assert a.radio(key='review:'+q['code']).value==q['answer']
+    a.button[0].click().run()  # current quiz
+    assert store.rows('trial_responses',True)==saved and store.rows('page_timings',True)==timings
+    a.button[0].click().run()  # blank quiz -> handoff
+    a.button[0].click().run()  # handoff -> second product
+    handoffs=store.rows('survey_handoffs',True)
+    a.button(key='previous_page').click().run()  # completed handoff review
+    assert not a.exception and store.rows('survey_handoffs',True)==handoffs
+    a.button[0].click().run()  # return to current second product
+    assert not a.exception and store.rows('survey_handoffs',True)==handoffs
+    for _ in range(10):
+        if store.stage(store.participant(pid))=='complete':break
+        a.button[0].click().run();assert not a.exception
+    assert store.participant(pid)['status']=='completed'
+    completed=store.participant(pid);timings=store.rows('page_timings',True)
+    a.button(key='previous_page').click().run()  # finish review
+    a.button[0].click().run()  # debrief again, no resubmission
+    assert not a.exception and store.participant(pid)==completed
+    assert store.rows('page_timings',True)==timings

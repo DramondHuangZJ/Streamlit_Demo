@@ -35,9 +35,21 @@ def asset(name,caption):
         st.info(tr('Illustration unavailable. Please use the complete text description below.','图示暂不可用，请阅读下方完整文字说明。'))
     st.caption(caption)
 
+def navigate(target,draft_codes=()):
+    if draft_codes and not REVIEWING:
+        st.session_state.setdefault('task_drafts',{})[stage]={c:st.session_state.get(c) for c in draft_codes}
+    frontier=STORE.participant(st.session_state.participant_id)['page_index']
+    target=max(0,min(target,frontier))
+    if target==frontier: st.session_state.pop('review_page_index',None)
+    else: st.session_state.review_page_index=target
+
 def advance(expected,answers=None):
+    if REVIEWING:
+        navigate(VIEW_INDEX+1)
+        return
     try:
         STORE.advance(st.session_state.participant_id,expected,answers,quick_review=QUICK_REVIEW)
+        st.session_state.get('task_drafts',{}).pop(expected,None)
     except (ValueError,StaleStep) as e:
         st.session_state['validation_error']=str(e) if LANG=='en' else '提交未保存。请检查回答；若该步骤已保存，请刷新后继续。'
         return
@@ -47,7 +59,7 @@ def next_button(stage,label=None):
 
 def submit_task(stage,codes):
     answers={c:st.session_state.get(c) for c in codes}
-    if not QUICK_REVIEW and any(v is None for v in answers.values()):
+    if not REVIEWING and not QUICK_REVIEW and any(v is None for v in answers.values()):
         st.session_state['validation_error']=tr('Please answer every item before continuing.','请回答全部题目后继续。')
         return
     advance(stage,answers)
@@ -149,8 +161,17 @@ if not p:
         st.query_params['resume']=resume;st.rerun()
     st.stop()
 
-stage=STORE.stage(p);order=(p['first_game'],p['second_game']);sequence=pages(order)
-st.progress(min(p['page_index']/(len(sequence)-1),1),text=tr(f'Step {p["page_index"]+1} of {len(sequence)}',f'第{p["page_index"]+1}步，共{len(sequence)}步'))
+order=(p['first_game'],p['second_game']);sequence=pages(order)
+if st.session_state.get('review_participant_id')!=p['participant_id']:
+    st.session_state.pop('review_page_index',None)
+    st.session_state.pop('task_drafts',None)
+    st.session_state.review_participant_id=p['participant_id']
+VIEW_INDEX=min(st.session_state.get('review_page_index',p['page_index']),p['page_index'])
+REVIEWING=VIEW_INDEX<p['page_index']
+stage=sequence[VIEW_INDEX]
+st.progress(min(p['page_index']/(len(sequence)-1),1),text=tr(f'Page {VIEW_INDEX+1} of {len(sequence)}',f'第{VIEW_INDEX+1}页，共{len(sequence)}页'))
+if REVIEWING:
+    st.info(tr('You are reviewing an earlier page. Saved answers and your current progress are unchanged.','您正在回看先前页面，已保存的回答和当前进度保持不变。'))
 st.caption(tr('Your anonymous matching code: ','您的匿名匹配码：')+p['participant_id'])
 with st.sidebar:
     st.caption(tr('Language','语言')+': '+('English' if LANG=='en' else '简体中文'))
@@ -220,32 +241,38 @@ with st.empty().container():
     elif kind in ('trial','quiz'):
         st.subheader(tr('Try one short turn','试做一个简短回合') if kind=='trial' else tr('Check your understanding','检查您的理解'))
         if kind=='trial': asset(game['trial_asset'],tr('AI-rendered components for decision 1; decisions 2 and 3 describe the next steps.','第1项决策使用此AI组件示意图；第2和第3项描述后续步骤。'))
-        st.write(tr('For quick review, answer any items you wish or continue with all items blank.','快速审阅时，您可选择作答，也可全部留空后继续。') if QUICK_REVIEW else tr('Choose one answer for each item. Answers will be available after the full pilot is complete.','请每题选择一个答案。完整试做结束后可查看答案。'))
+        st.write(tr('Saved answers are shown below. You can review them and continue to the next page.','下方显示已保存的回答，您可查看后继续下一页。') if REVIEWING else tr('For quick review, answer any items you wish or continue with all items blank.','快速审阅时，您可选择作答，也可全部留空后继续。') if QUICK_REVIEW else tr('Choose one answer for each item. Answers will be available after the full pilot is complete.','请每题选择一个答案。完整试做结束后可查看答案。'))
         qs=game['trials' if kind=='trial' else 'quiz'];answers={}
+        prior=STORE.task_answers(p['participant_id'],gid,kind) if REVIEWING else st.session_state.get('task_drafts',{}).get(stage,{})
         with st.form('game_task'):
             for q in qs:
                 options={o['id']:text(o['text'],LANG) for o in q['options']}
-                answers[q['code']]=st.radio(text(q['prompt'],LANG),list(options),format_func=lambda v,op=options:op[v],index=None,key=q['code'])
-            st.form_submit_button(tr('Save and continue','保存并继续'),type='primary',width='stretch',on_click=submit_task,args=(stage,[q['code'] for q in qs]))
+                value=prior.get(q['code']);ids=list(options)
+                answers[q['code']]=st.radio(text(q['prompt'],LANG),ids,format_func=lambda v,op=options:op[v],index=ids.index(value) if value in ids else None,key=('review:'+q['code']) if REVIEWING else q['code'],disabled=REVIEWING)
+            st.form_submit_button(tr('Continue','继续') if REVIEWING else tr('Save and continue','保存并继续'),type='primary',width='stretch',on_click=submit_task,args=(stage,[q['code'] for q in qs]))
+            st.form_submit_button(tr('Previous page','上一页'),key='previous_page',width='stretch',on_click=navigate,args=(VIEW_INDEX-1,[q['code'] for q in qs]))
     elif kind=='handoff':
         st.subheader(tr('Your questionnaire','您的问卷'))
         st.write(tr('Please answer the questionnaire about the game you have just experienced, then return to this page. Keep this tab open.','请填写关于刚体验游戏的问卷，然后回到本页面。请保留本标签页。'))
-        base=setting(f'PILOT_SURVEY_URL_{position}')
-        STORE.prepare_handoff(p['participant_id'],gid,bool(base),setting('PILOT_QUESTIONNAIRE_VERSION','external-unconfigured'))
-        public=setting('PILOT_PUBLIC_URL','http://localhost:8502').rstrip('/')
-        return_url=public+'/?'+urlencode({'resume':st.session_state.resume_token})
-        if base:
-            try:
-                url=questionnaire_url(base,p['participant_id'],gid,position,order,LANG,return_url,setting('PILOT_QUESTIONNAIRE_VERSION','external-unconfigured'))
-                st.link_button(tr('Open questionnaire in a new tab','在新标签页打开问卷'),url,type='primary',width='stretch')
-            except ValueError as e: st.error(str(e));st.stop()
-            st.code(p['participant_id'],language=None)
-            st.caption(tr('Matching code and game information are included in the link. If asked, use the code above.','链接已包含匹配码和游戏信息。如问卷要求，请使用上方代码。'))
-            next_button(stage,tr('I completed the questionnaire — continue','我已完成问卷——继续'))
-            st.caption(tr('This button records your return; questionnaire completion is checked separately by the researcher.','该按钮记录您的返回；问卷完成情况由研究者另外核对。'))
+        if REVIEWING:
+            next_button(stage,tr('Continue','继续'))
         else:
-            st.info(tr('Preview: external questionnaire link is not configured. No questionnaire is collected here.','预览：尚未配置外部问卷链接。本网站不收集问卷。'))
-            next_button(stage,tr('Continue preview without a questionnaire','不填写问卷，继续预览'))
+            base=setting(f'PILOT_SURVEY_URL_{position}')
+            STORE.prepare_handoff(p['participant_id'],gid,bool(base),setting('PILOT_QUESTIONNAIRE_VERSION','external-unconfigured'))
+            public=setting('PILOT_PUBLIC_URL','http://localhost:8502').rstrip('/')
+            return_url=public+'/?'+urlencode({'resume':st.session_state.resume_token})
+            if base:
+                try:
+                    url=questionnaire_url(base,p['participant_id'],gid,position,order,LANG,return_url,setting('PILOT_QUESTIONNAIRE_VERSION','external-unconfigured'))
+                    st.link_button(tr('Open questionnaire in a new tab','在新标签页打开问卷'),url,type='primary',width='stretch')
+                except ValueError as e: st.error(str(e));st.stop()
+                st.code(p['participant_id'],language=None)
+                st.caption(tr('Matching code and game information are included in the link. If asked, use the code above.','链接已包含匹配码和游戏信息。如问卷要求，请使用上方代码。'))
+                next_button(stage,tr('I completed the questionnaire — continue','我已完成问卷——继续'))
+                st.caption(tr('This button records your return; questionnaire completion is checked separately by the researcher.','该按钮记录您的返回；问卷完成情况由研究者另外核对。'))
+            else:
+                st.info(tr('Preview: external questionnaire link is not configured. No questionnaire is collected here.','预览：尚未配置外部问卷链接。本网站不收集问卷。'))
+                next_button(stage,tr('Continue preview without a questionnaire','不填写问卷，继续预览'))
     elif stage=='finish':
         st.title(tr('You have explored both games','您已体验两款游戏'))
         st.write(tr('Your game activities and questionnaire return steps are saved. Use the button below to finalize the website portion.','您的游戏活动和问卷返回步骤已保存。请点击下方按钮，最终提交网站部分。'))
@@ -264,6 +291,11 @@ with st.empty().container():
                     st.write(text(q['prompt'],LANG)+' → '+text(answer,LANG))
                     st.caption(q['rule_ref'])
                 st.link_button(tr('Official English rulebook','官方英文规则书'),GAMES[g]['rules_url'])
+
+if kind not in ('trial','quiz'):
+    st.button(tr('Previous page','上一页'),key='previous_page',width='stretch',disabled=VIEW_INDEX==0,on_click=navigate,args=(VIEW_INDEX-1,))
+if REVIEWING:
+    st.button(tr('Return to current step','返回当前步骤'),key='return_current',width='stretch',on_click=navigate,args=(p['page_index'],))
 
 # A new stage should open at its heading, including after a long lesson/form.
 if st.session_state.get("scroll_stage") != stage:

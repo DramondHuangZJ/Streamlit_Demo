@@ -90,3 +90,5 @@ Before declaring an update complete, run the local suite, push, then exercise th
 ```
 
 It uses the actual hosted Streamlit session API and checks language-specific board media. It creates preview/test records and retains no credentials in its report. Browser layout inspection remains a separate check; a browser-tool failure must not be presented as successful browser verification.
+
+The bilingual **Previous page / 上一页** button reviews visited pages without rewinding saved progress. Earlier task responses are read-only, including blanks; earlier handoff pages do not generate or confirm a new handoff. **Return to current step / 返回当前步骤** resumes the active page. On an unfinished task page, Previous submits selections into an in-memory draft so they reappear on return; drafts are not exported or scored until Save and continue. The first activity page has a disabled Previous button. Reviewing pages adds no duplicate timing/response rows; elapsed time on the active step includes review time. Completed sessions can also review prior pages.

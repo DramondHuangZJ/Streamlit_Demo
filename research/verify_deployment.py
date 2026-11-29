@@ -43,6 +43,12 @@ class Client:
   return [e.button for e in self.elements if e.HasField('button') and e.button.type=='primary'][-1]
  def click(self):
   b=self.button();self.run([(b.id,'trigger_value',True)])
+ def click_label(self,label):
+  b=next(e.button for e in self.elements if e.HasField('button') and e.button.label==label)
+  assert not b.disabled
+  self.run([(b.id,'trigger_value',True)])
+ def page(self):
+  return next((e.progress.text for e in self.elements if e.HasField('progress')),'')
  def text(self):
   return '\n'.join(e.heading.body if e.HasField('heading') else e.markdown.body if e.HasField('markdown') else e.alert.body if e.HasField('alert') else '' for e in self.elements)
  def close(self):self.ws.close()
@@ -54,7 +60,7 @@ def verify():
   assert ('test sessions only' in c.text() or '仅供测试' in c.text()), 'Refusing to exercise a collection app'
   radio=next(e.radio for e in c.elements if e.HasField('radio'))
   c.run([(radio.id,'string_value','English' if lang=='en' else '简体中文'),(c.button().id,'trigger_value',True)])
-  visited=[];board_verified=False
+  visited=[];board_verified=False;previous_checks=0
   for i in range(15):
    headings=[e.heading.body for e in c.elements if e.HasField('heading')]
    text=c.text();visited.append(headings)
@@ -75,9 +81,24 @@ def verify():
     # Reconnect using the opaque capability without exposing it in logs/results.
     token_query=c.query;c.close();c=Client();c.query=token_query;c.run()
     assert ('Your website session is complete.' if lang=='en' else '您的网站体验已完成。') in c.text()
-    results.append({'language':lang,'stages_visited':len(visited),'all_questions_blank':True,'completed':True,'resume_verified':True,'board_language_and_image_bytes_verified':True,'headings':visited})
-    print(lang,'LIVE PASS: complete flow, blank answers, board media, resume',flush=True)
+    c.click_label('Previous page' if lang=='en' else '上一页')
+    c.click()
+    assert ('Your website session is complete.' if lang=='en' else '您的网站体验已完成。') in c.text()
+    previous_checks+=1
+    results.append({'language':lang,'stages_visited':len(visited),'all_questions_blank':True,'completed':True,'resume_verified':True,'board_language_and_image_bytes_verified':True,'previous_page_round_trips':previous_checks,'headings':visited})
+    print(lang,'LIVE PASS: complete flow, previous-page navigation, blank answers, board media, resume',flush=True)
     break
+   previous_label='Previous page' if lang=='en' else '上一页'
+   previous=next((e.button for e in c.elements if e.HasField('button') and e.button.label==previous_label),None)
+   if previous is not None and not previous.disabled:
+    current_page=c.page();current_action=c.button().label
+    c.click_label(previous_label)
+    assert c.page()!=current_page, 'Previous button did not change the viewed page'
+    assert ('reviewing an earlier page' if lang=='en' else '正在回看先前页面') in c.text()
+    if previous_checks%2:c.click_label('Return to current step' if lang=='en' else '返回当前步骤')
+    else:c.click()
+    assert c.page()==current_page and c.button().label==current_action, 'Return changed the active step'
+    previous_checks+=1
    c.click()
   else:raise RuntimeError('Did not reach live debrief')
   c.close()

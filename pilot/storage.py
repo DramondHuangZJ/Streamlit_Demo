@@ -101,6 +101,11 @@ class Store:
             row=db.execute('SELECT participant_id FROM participants WHERE resume_hash=?',(digest(token),)).fetchone()
             return self.participant(row[0]) if row else None
     def stage(self,p): return pages((p['first_game'],p['second_game']))[p['page_index']]
+    def task_answers(self,pid,game,kind):
+        table={'trial':'trial_responses','quiz':'comprehension_responses'}[kind]
+        with self.connect() as db:
+            return {r['item_code']:r['response'] for r in db.execute(
+                f'SELECT item_code,response FROM {table} WHERE participant_id=? AND game_id=?',(pid,game))}
     def prepare_handoff(self,pid,game,configured,questionnaire_version="external-unconfigured"):
         p=self.participant(pid)
         if p is None or self.stage(p)!=f'handoff:{game}' or p['status']!='in_progress': raise StaleStep('Not on the questionnaire handoff.')
