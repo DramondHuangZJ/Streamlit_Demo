@@ -6,6 +6,10 @@ from urllib.parse import urlencode
 
 import streamlit as st
 import streamlit.components.v1 as components
+from pilot.runtime import refresh_runtime
+
+refresh_runtime()
+
 from pilot.content import GAMES,ROOT,APP_VERSION,text,pages,questionnaire_url,reload_materials
 from pilot.storage import Store,StaleStep
 from pilot.analysis import report,export_zip,frame

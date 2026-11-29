@@ -99,3 +99,29 @@ def test_azul_full_board_and_definitions_follow_language(tmp_path,monkeypatch,la
     for label in expected:assert any(h.value.startswith(label) for h in a.subheader)
     headings=[h.value for h in a.subheader]
     assert headings.index(heading)<next(i for i,h in enumerate(headings) if h.startswith('1 ·'))
+
+def test_hot_update_reloads_cached_storage_before_callbacks(tmp_path,monkeypatch):
+    import pilot.storage as storage
+    from pilot.runtime import refresh_runtime
+    refresh_runtime()
+    exception_type=storage.StaleStep
+    # Simulate the old imported module surviving while app.py has been updated.
+    def legacy_advance(self,pid,expected,answers=None):
+        raise AssertionError('Stale storage implementation was used')
+    monkeypatch.setattr(storage.Store,'advance',legacy_advance)
+    monkeypatch.setattr(storage,'_loaded_source_digest','previous-deployment')
+    monkeypatch.setenv('PILOT_DB_PATH',str(tmp_path/'hot-update.sqlite3'))
+    monkeypatch.setenv('PILOT_MODE','preview')
+    monkeypatch.setenv('PILOT_QUICK_REVIEW','true')
+    monkeypatch.setenv('PILOT_TEST_ORDER','azul,dragon_castle')
+    a=AppTest.from_file(str(APP)).run();a.radio[0].set_value('English').run()
+    a.button[0].click().run()
+    for _ in range(4):  # product, lesson, blank trial and blank quiz callbacks
+        a.button[0].click().run()
+        assert not a.exception
+    assert storage.StaleStep is exception_type
+    store=storage.Store(tmp_path/'hot-update.sqlite3')
+    assert store.stage(store.participant(a.session_state['participant_id']))=='handoff:azul'
+    current_store_type=storage.Store
+    refresh_runtime()
+    assert storage.Store is current_store_type  # unchanged sources are not reloaded

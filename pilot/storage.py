@@ -14,7 +14,9 @@ TABLES=('participants','assignments','page_timings','trial_responses','comprehen
 def now(): return datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
 def seconds(start,end=None): return max(0,(datetime.fromisoformat((end or now()).replace('Z','+00:00'))-datetime.fromisoformat(start.replace('Z','+00:00'))).total_seconds())
 def digest(token): return hashlib.sha256(token.encode()).hexdigest()
-class StaleStep(ValueError): pass
+# Preserve exception identity for callbacks/tests that predate a module refresh.
+if 'StaleStep' not in globals():
+    class StaleStep(ValueError): pass
 
 class Store:
     def __init__(self,path):
