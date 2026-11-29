@@ -1,3 +1,15 @@
+# Previous-page navigation verification · 29 November 2026
+
+Added bilingual Previous page / 上一页 and Return to current step / 返回当前步骤 controls. Review uses an in-memory page cursor rather than rewinding the database. Saved responses are displayed read-only, handoffs are not recreated, and revisiting completion does not finalize a second time. The Previous submit button inside task forms keeps unfinished choices in an in-memory draft, restored on return.
+
+**28 local tests pass.** The new English and Simplified Chinese cases verify disabled back navigation at the first activity, product/lesson review, unsaved answer drafts, saved read-only responses, unchanged progress/timing rows, completed handoff review and repeated debrief navigation without data changes.
+
+After application commit `c78f687` and verification guard `7e4195a` were pushed, the actual hosted Streamlit session API passed full flows in both languages. The live check requires Previous on every participant page, exercises it and both return controls throughout the flow, verifies the viewed page changes and returns to the same active step, repeats Previous on the completed session, checks blank-answer continuation, verifies board media and reconnects to the completed session. Both language sessions passed eleven backward/forward round trips. Counts and visited pages are recorded in `live-verification.json`. This is hosted execution verification, not a new native-browser layout inspection.
+
+An initial English session began before the deployment exposed the new controls; its incomplete navigation coverage was rejected. The stricter final check was rerun after the deployed update loaded and passed in both languages.
+
+---
+
 # Deployment failure fix and live verification · 29 November 2026
 
 A user screenshot showed `TypeError` at the callback that passes `quick_review` to `Store.advance`. The failure was reproduced by retaining the previous storage-method signature in Python's imported-module cache while rerunning the updated app. AppTest clean starts had not covered this deployment condition.

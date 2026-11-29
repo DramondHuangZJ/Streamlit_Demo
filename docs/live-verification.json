@@ -1,6 +1,7 @@
 {
   "method": "deployed Streamlit WebSocket API and HTTP image fetch",
   "app_url": "https://phd-board-game-pilot.streamlit.app/",
+  "verified_at": "2026-11-29T08:53:06.227544+00:00",
   "sessions": [
     {
       "language": "en",
@@ -9,10 +10,40 @@
       "completed": true,
       "resume_verified": true,
       "board_language_and_image_bytes_verified": true,
+      "previous_page_round_trips": 11,
       "headings": [
         [
           "Board Game Learning Study",
           "Before starting"
+        ],
+        [
+          "Dragon Castle",
+          "Your objective",
+          "In the box"
+        ],
+        [
+          "Dragon Castle",
+          "Goal and pilot setup",
+          "Choose an action",
+          "Place the tiles",
+          "Groups and points",
+          "Shrines",
+          "Ending the game",
+          "Example 1 · matching pieces",
+          "Example 2 · a group of four",
+          "Quick questions"
+        ],
+        [
+          "Dragon Castle",
+          "Try one short turn"
+        ],
+        [
+          "Dragon Castle",
+          "Check your understanding"
+        ],
+        [
+          "Dragon Castle",
+          "Your questionnaire"
         ],
         [
           "Azul",
@@ -46,41 +77,12 @@
           "Your questionnaire"
         ],
         [
-          "Dragon Castle",
-          "Your objective",
-          "In the box"
-        ],
-        [
-          "Dragon Castle",
-          "Goal and pilot setup",
-          "Choose an action",
-          "Place the tiles",
-          "Groups and points",
-          "Shrines",
-          "Ending the game",
-          "Example 1 · matching pieces",
-          "Example 2 · a group of four",
-          "Quick questions"
-        ],
-        [
-          "Dragon Castle",
-          "Try one short turn"
-        ],
-        [
-          "Dragon Castle",
-          "Check your understanding"
-        ],
-        [
-          "Dragon Castle",
-          "Your questionnaire"
-        ],
-        [
           "You have explored both games"
         ],
         [
           "Thank you for taking part",
-          "Azul",
-          "Dragon Castle"
+          "Dragon Castle",
+          "Azul"
         ]
       ]
     },
@@ -91,6 +93,7 @@
       "completed": true,
       "resume_verified": true,
       "board_language_and_image_bytes_verified": true,
+      "previous_page_round_trips": 11,
       "headings": [
         [
           "Azul",
@@ -163,7 +166,6 @@
       ]
     }
   ],
-  "verified_at": "2026-11-29T08:43:55.076097+00:00",
-  "tested_application_commit": "a7a3b53ab173a23b9cbba06f23532b7e87e7cca9",
+  "tested_application_commit": "7e4195ae191b3454a81297bb2a62aa21a6df8fe7",
   "browser_layout_inspection": false
 }
