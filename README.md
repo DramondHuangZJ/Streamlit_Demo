@@ -1,10 +1,10 @@
 # Board game pilot website
 
-A bilingual English / Simplified Chinese Streamlit website for learning and trying Dragon Castle and Azul. Each participant sees both games in a randomly balanced order. Each game has a product page, a six-section rule lesson, two worked examples, three scenario decisions and five comprehension questions. A 90-second neutral activity separates the games.
+A bilingual English / Simplified Chinese Streamlit website for learning and trying Dragon Castle and Azul. Each participant sees both games in a randomly balanced order. Each game has a product page, a rule lesson, three scenario decisions and five comprehension questions. Azul uses five illustrated teaching cards showing selection, placement, wall transfer and scoring; Dragon Castle retains its six-section lesson and two worked examples. The games follow directly with no timed break.
 
 **Questionnaires are external**, as requested. The website does not administer rating scales, background surveys, consent forms or eligibility questionnaires. It opens a configured questionnaire after each game and records the participant's return. Eligibility, consent, questionnaire completion and payment must be managed and checked on the external platform. No AI assistance manipulation is included. AI-generated product imagery is stimulus material, not participant assistance.
 
-The default is a functional **research preview**. Every preview record is marked as a test. Recruitment is disabled until the researcher checklist is satisfied.
+The default is a functional **research preview with temporary quick review enabled**. Every preview record is marked as a test. Questions may be left blank or partially answered; no fabricated response is saved, and incomplete task accuracy stays missing. Set `PILOT_QUICK_REVIEW=false` in the environment or Streamlit secrets to restore mandatory responses in preview. Collection always requires every response, regardless of this flag. Recruitment is disabled until the researcher checklist is satisfied. Start a new session after this material/protocol update; older sessions remain versioned.
 
 ## Local setup and launch
 
@@ -53,7 +53,7 @@ The optional merge consumes a de-identified external game-level CSV. It does not
 
 - `app.py`: bilingual participant flow and password-protected researcher view.
 - `config/games.json`: descriptions, official rule references, lessons, examples, trial/quiz keys and versions.
-- `config/study.json`: researcher details, approval gates, fixed 90-second break and protocol settings.
+- `config/study.json`: researcher details, approval gates and protocol settings.
 - `pilot/storage.py`: SQLite transactions, balanced random assignment, capability-based resume, incremental saving, withdrawal and duplicate prevention.
 - `pilot/content.py`: material loading, scoring, page sequence and questionnaire URL construction.
 - `pilot/analysis.py`: diagnostics, normalized CSV export and optional external-data joining.

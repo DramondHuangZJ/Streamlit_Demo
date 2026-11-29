@@ -1,6 +1,5 @@
 """Bilingual task website; questionnaires are administered on an external platform."""
 import hmac
-import math
 import os
 from pathlib import Path
 from urllib.parse import urlencode
@@ -8,9 +7,9 @@ from urllib.parse import urlencode
 import streamlit as st
 import streamlit.components.v1 as components
 from pilot.content import GAMES,ROOT,APP_VERSION,text,pages,questionnaire_url,reload_materials
-from pilot.storage import Store,StaleStep,seconds
+from pilot.storage import Store,StaleStep
 from pilot.analysis import report,export_zip,frame
-from pilot.settings import STUDY,collection_blockers,reload_study
+from pilot.settings import STUDY,collection_blockers,reload_study,truth
 
 reload_materials()
 reload_study()
@@ -34,9 +33,9 @@ def asset(name,caption):
 
 def advance(expected,answers=None):
     try:
-        STORE.advance(st.session_state.participant_id,expected,answers)
+        STORE.advance(st.session_state.participant_id,expected,answers,quick_review=QUICK_REVIEW)
     except (ValueError,StaleStep) as e:
-        st.session_state['validation_error']=str(e) if LANG=='en' else '请完成所有项目并满足页面所需时间；若该步骤已保存，请刷新后继续。'
+        st.session_state['validation_error']=str(e) if LANG=='en' else '提交未保存。请检查回答；若该步骤已保存，请刷新后继续。'
         return
 
 def next_button(stage,label=None):
@@ -44,7 +43,7 @@ def next_button(stage,label=None):
 
 def submit_task(stage,codes):
     answers={c:st.session_state.get(c) for c in codes}
-    if any(v is None for v in answers.values()):
+    if not QUICK_REVIEW and any(v is None for v in answers.values()):
         st.session_state['validation_error']=tr('Please answer every item before continuing.','请回答全部题目后继续。')
         return
     advance(stage,answers)
@@ -85,6 +84,7 @@ def admin():
 
 SETTINGS={k:setting(k) for k in ['PILOT_MODE','PILOT_APPROVALS_CONFIRMED','PILOT_STORAGE_APPROVED','PILOT_SURVEY_URL_1','PILOT_SURVEY_URL_2','PILOT_PUBLIC_URL','PILOT_QUESTIONNAIRE_VERSION']}
 MODE=setting('PILOT_MODE','preview')
+QUICK_REVIEW=MODE=='preview' and truth(setting('PILOT_QUICK_REVIEW','true'))
 if MODE not in ('preview','collection'): st.error('PILOT_MODE must be preview or collection.');st.stop()
 DB_PATH=Path(setting('PILOT_DB_PATH',str(ROOT/'data/pilot.sqlite3')))
 if not DB_PATH.is_absolute(): DB_PATH=ROOT/DB_PATH
@@ -103,6 +103,8 @@ p,li{line-height:1.75} [data-testid="stMetricValue"]{font-size:1.7rem}
 
 if st.session_state.get('validation_error'): st.error(st.session_state.pop('validation_error'))
 if MODE=='preview': st.caption(tr('RESEARCH PREVIEW · test sessions only · Chinese translation pending review','研究预览 · 仅供测试 · 中文译文待审校'))
+if QUICK_REVIEW:
+    st.info(tr('Quick review is on: answers are optional and you can continue through every page. Skipped answers remain missing in test data.','快速审阅已开启：题目可不作答，您可直接浏览下一页。跳过的题目在测试数据中保留为缺失。'))
 blockers=collection_blockers(SETTINGS)
 if blockers:
     st.error('Recruitment is not enabled: complete the researcher checklist first.');st.json(blockers);st.stop()
@@ -173,16 +175,29 @@ with st.empty().container():
         st.subheader(tr('In the box','组件概览'));st.write(text(game['components'],LANG))
         next_button(stage,tr('Learn the rules','学习规则'))
     elif kind=='learn':
-        st.write(tr('Read the six short sections and two examples. You can keep this page open until you are ready.','请阅读以下6个简短部分和2个示例。准备好后再继续。'))
-        for sec in game['sections']:
-            st.subheader(text(sec['title'],LANG));st.write(text(sec['text'],LANG))
+        if gid=='azul':
+            st.write(tr('Follow one turn from choosing tiles to placing them. Wall tiling happens later, after all shared tiles have been taken.','跟随一个回合，了解如何选砖及放砖。公共瓷砖全部取完后，才进入铺墙阶段。'))
+            st.info(tr('CHOOSE → PLACE · repeat turns → TILE THE WALL → SCORE','选砖 → 放砖 · 轮流重复 → 铺墙 → 计分'))
+            for step in game['walkthrough']:
+                with st.container(border=True):
+                    st.subheader(text(step['title'],LANG))
+                    st.write(text(step['text'],LANG))
+                    asset(step['asset'],text(step['caption'],LANG))
+                    st.info(text(step['remember'],LANG))
+            st.subheader(tr('Round end and game end','回合结束与游戏结束'))
+            for sec in (game['sections'][4],game['sections'][5]):
+                st.write('**'+text(sec['title'],LANG)+'**');st.write(text(sec['text'],LANG))
+        else:
+            st.write(tr('Read the six short sections and two examples. You can keep this page open until you are ready.','请阅读以下6个简短部分和2个示例。准备好后再继续。'))
+            for sec in game['sections']:
+                st.subheader(text(sec['title'],LANG));st.write(text(sec['text'],LANG))
         with st.expander(tr('Official rulebook reference figures','官方规则书参考图')):
             cols=st.columns(2)
             for col,capture in zip(cols,game['rule_captures']):
                 with col:
                     asset(capture['asset'],text(capture['caption'],LANG))
                     st.caption(tr('Source: official rulebook, printed page ','来源：官方规则书，印刷页码 ')+str(capture['page']))
-        for example in game['examples']:
+        for example in (game['examples'] if gid!='azul' else []):
             st.subheader(text(example['title'],LANG));asset(example['asset'],tr('AI-generated component illustration; use the text for exact rules.','AI生成的游戏组件示意图；具体规则以文字为准。'));st.write(text(example['text'],LANG))
         st.subheader(tr('Quick questions','简短答疑'))
         for faq in game['faq']:
@@ -191,7 +206,7 @@ with st.empty().container():
     elif kind in ('trial','quiz'):
         st.subheader(tr('Try one short turn','试做一个简短回合') if kind=='trial' else tr('Check your understanding','检查您的理解'))
         if kind=='trial': asset(game['trial_asset'],tr('AI-rendered components for decision 1; decisions 2 and 3 describe the next steps.','第1项决策使用此AI组件示意图；第2和第3项描述后续步骤。'))
-        st.write(tr('Choose one answer for each item. Answers will be available after the full pilot is complete.','请每题选择一个答案。完整试做结束后可查看答案。'))
+        st.write(tr('For quick review, answer any items you wish or continue with all items blank.','快速审阅时，您可选择作答，也可全部留空后继续。') if QUICK_REVIEW else tr('Choose one answer for each item. Answers will be available after the full pilot is complete.','请每题选择一个答案。完整试做结束后可查看答案。'))
         qs=game['trials' if kind=='trial' else 'quiz'];answers={}
         with st.form('game_task'):
             for q in qs:
@@ -217,16 +232,6 @@ with st.empty().container():
         else:
             st.info(tr('Preview: external questionnaire link is not configured. No questionnaire is collected here.','预览：尚未配置外部问卷链接。本网站不收集问卷。'))
             next_button(stage,tr('Continue preview without a questionnaire','不填写问卷，继续预览'))
-    elif stage=='filler':
-        st.title(tr('A short pause','短暂休息'))
-        st.write(tr('Spend at least 90 seconds on this neutral shape-counting activity before continuing. Count the circles on each line.','继续前，请花至少90秒完成这个中性的数图形活动。数一数每行有几个圆形。'))
-        answers={}
-        for code,shapes in [('FILL1','● ▲ ● ■ ● ◆ ● ▲'),('FILL2','■ ● ◆ ● ▲ ● ■ ◆'),('FILL3','● ■ ● ▲ ● ◆ ● ■ ●')]:
-            st.markdown(f'### {shapes}')
-            answers[code]=st.radio(tr('How many circles?','有几个圆形？'),['3','4','5','6'],index=None,horizontal=True,key=code)
-        remain=max(0,math.ceil(90-seconds(p['page_entered_at'])))
-        st.caption(tr(f'{remain} seconds remaining. The timer continues while you look at the shapes.','剩余'+str(remain)+'秒。您观察图形时计时会继续。'))
-        st.button(tr('Continue to the next game','继续下一款游戏'),type='primary',width='stretch',on_click=submit_task,args=(stage,['FILL1','FILL2','FILL3']))
     elif stage=='finish':
         st.title(tr('You have explored both games','您已体验两款游戏'))
         st.write(tr('Your game activities and questionnaire return steps are saved. Use the button below to finalize the website portion.','您的游戏活动和问卷返回步骤已保存。请点击下方按钮，最终提交网站部分。'))

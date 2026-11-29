@@ -6,15 +6,30 @@ The live preview is https://phd-board-game-pilot.streamlit.app . English and Sim
 | --- | --- |
 | Welcome | Neutral study purpose, provisional timing, voluntary participation, external consent/eligibility boundary and language choice. |
 | Product page | AI-rendered real-product overview, actual theme/components/player count/full-game duration, and a clearly marked experimental price scenario. |
-| Learn | Six matched rule sections, two high-quality AI component examples, two FAQ entries and an optional official-rulebook reference panel. |
-| Trial | Three required decisions using AI-rendered real-game tiles/components. No trial correctness or quiz key is displayed during the flow. |
-| Quiz | Five required questions on objective, permitted actions, placement, scoring and game end. Answers are revealed after final submission only. |
+| Learn | Azul: five numbered illustrated cards, round/game ending, FAQ and official references. Dragon Castle: six sections and two examples. |
+| Trial | Three decisions (optional in temporary quick review) using AI-rendered real-game tiles/components. No trial correctness or quiz key is displayed during the flow. |
+| Quiz | Five questions (optional in temporary quick review) on objective, permitted actions, placement, scoring and game end. Answers are revealed after final submission only. |
 | Questionnaire handoff | External-platform link with anonymous matching/game metadata, followed by a participant-reported return. Missing links have a labelled test-only preview continuation. |
-| Neutral break | Three shape-counting activities with a server-enforced minimum of 90 seconds. |
 | Second game | The same product/learning/trial/quiz/handoff structure in the assigned counterbalanced order. |
 | Finalization and debrief | Save the website completion once, explain the pilot purpose and optionally inspect task answers and official sources. |
 
-## Final English welcome and product page
+## New Azul teaching images · 29 November
+
+The lesson now groups bilingual explanations and reminders in five numbered cards. Quick review allows blank/partial trial and quiz submissions, with no inter-game break.
+
+![Factory selection](../assets/azul_factory_step_v1.png)
+
+![Center selection](../assets/azul_center_step_v1.png)
+
+![Pattern-line placement and overflow](../assets/azul_pattern_step_v1.png)
+
+![Wall transfer](../assets/azul_wall_step_v1.png)
+
+## Earlier browser screenshots · 24–25 November
+
+These illustrate the prior page styling and product imagery; they do not show the new quick-review notice or expanded lesson. Native Chrome control timed out during the 29 November inspection.
+
+## English welcome and product page
 
 ![English welcome](screenshots/welcome-en.png)
 

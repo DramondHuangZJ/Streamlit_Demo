@@ -37,3 +37,9 @@ The website is a working preview. The items below are explicit recruitment decis
 - [ ] Test restore from backup and verify row counts/export joins with a complete dummy external submission in both game orders.
 - [ ] Set the study approval booleans only after completing the reviews. Then set `PILOT_MODE=collection`, `PILOT_APPROVALS_CONFIRMED=true` and `PILOT_STORAGE_APPROVED=true` on the approved persistent deployment.
 - [ ] Keep the public Streamlit preview in `preview` mode. Existing demo deployment on `main` is separate from this pilot on branch `pilot-study`.
+
+## 29 November review changes
+
+- [ ] Restore mandatory preview responses with `PILOT_QUICK_REVIEW=false` when the temporary review is over. Collection already enforces mandatory answers.
+- [ ] Confirm the revised no-break protocol and reassess carryover/order effects.
+- [ ] Review the expanded Azul instructions against Dragon Castle for unequal reading/image exposure and assess the simplified AI board fragments.

@@ -46,5 +46,37 @@
     "bytes": 3267132,
     "sha256": "3a8e9dc0e6bbe4c033e318fd4cd792b5d177aaa1054ec54b177fea3dbb9079f4",
     "type": "AI-generated research rendering"
+  },
+  {
+    "asset": "azul_factory_step_v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2147926,
+    "sha256": "d94acd7742f97a37a599cf9d202bc6c35106aa0c68c6b4155d9f9295420e3464",
+    "type": "AI-generated instructional rendering"
+  },
+  {
+    "asset": "azul_center_step_v1.png",
+    "width": 1752,
+    "height": 897,
+    "bytes": 2108615,
+    "sha256": "854e630d5ded21b0fef98359217c5b94fdac8b4f9c116c77229e50e70c14c0ca",
+    "type": "AI-generated instructional rendering"
+  },
+  {
+    "asset": "azul_pattern_step_v1.png",
+    "width": 1920,
+    "height": 819,
+    "bytes": 2229046,
+    "sha256": "17cf1635c51f4727a13cc273db0a12847314d19ee7274f2bd8e5bf1f11e9bd5c",
+    "type": "AI-generated instructional rendering"
+  },
+  {
+    "asset": "azul_wall_step_v1.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2927494,
+    "sha256": "a779e0a5197de61faddc87ade3b7da964834f1206ac4ff75d32a4ef3fd42a5b0",
+    "type": "AI-generated instructional rendering"
   }
 ]

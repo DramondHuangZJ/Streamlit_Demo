@@ -402,7 +402,7 @@
       }
     ],
     "id": "dragon_castle",
-    "stimulus_version": "stimuli-3-ai-components-draft",
+    "stimulus_version": "stimuli-4-azul-walkthrough-draft",
     "rules_version": "rules-1-source-checked",
     "access_date": "2026-11-24",
     "price": {
@@ -835,7 +835,7 @@
       }
     ],
     "id": "azul",
-    "stimulus_version": "stimuli-3-ai-components-draft",
+    "stimulus_version": "stimuli-4-azul-walkthrough-draft",
     "rules_version": "rules-1-source-checked",
     "access_date": "2026-11-24",
     "price": {
@@ -862,6 +862,103 @@
           "zh": "将完成行移至墙面 · 官方规则书局部图"
         },
         "page": 4
+      }
+    ],
+    "walkthrough": [
+      {
+        "title": {
+          "en": "1 · Choose from ONE factory",
+          "zh": "1 · 从一个工厂展示盘选砖"
+        },
+        "text": {
+          "en": "Your goal is the most points. Use the standard colored wall: pattern lines on the left hold 1–5 tiles; the wall is on the right; the floor is below. On a turn, choose one color from ONE factory and take ALL its tiles of that color. Move every other tile on that factory to the shared center.",
+          "zh": "目标是获得最多分数。使用标准彩色面：左侧图案行容量为1至5块，右侧为墙面，下方为地板行。每次从一个工厂展示盘选择一种颜色，取走该盘该颜色的全部砖，其余瓷砖移至公共中央。"
+        },
+        "asset": "azul_factory_step_v1.png",
+        "caption": {
+          "en": "AI illustration · Panel 1: two blue, one red, one yellow. Panel 2: take both blue; red and yellow go to the center.",
+          "zh": "AI示意图 · 图1：2蓝、1红、1黄。图2：取走2蓝，红砖和黄砖移至中央。"
+        },
+        "remember": {
+          "en": "Take one color from one source. Do not take only one of two matching tiles.",
+          "zh": "同一次取砖只选一个来源的一种颜色；不能只取同色两块中的一块。"
+        }
+      },
+      {
+        "title": {
+          "en": "2 · OR choose from the center",
+          "zh": "2 · 或从公共中央选砖"
+        },
+        "text": {
+          "en": "Instead of a factory, you may take ALL tiles of one color from the center. The first player to take from the center this round also takes the starting-player marker and puts it on the leftmost empty floor space. Other colors stay in the center.",
+          "zh": "也可不选工厂，而从公共中央取走某一种颜色的全部砖。该轮首位从中央取砖的玩家，还必须拿取起始玩家标记，放在地板行最左侧空格；其余颜色留在中央。"
+        },
+        "asset": "azul_center_step_v1.png",
+        "caption": {
+          "en": "AI illustration · Take all three red tiles; leave blue and yellow. The first center pick also takes the marker onto the floor.",
+          "zh": "AI示意图 · 取走3块红砖，蓝砖和黄砖留下。首次从中央取砖时，还需将标记放入地板行。"
+        },
+        "remember": {
+          "en": "Factory OR center: choose one, then place your selected tiles.",
+          "zh": "工厂或中央二选一；取砖后，接着放置所取瓷砖。"
+        }
+      },
+      {
+        "title": {
+          "en": "3 · Fill ONE pattern line",
+          "zh": "3 · 填入同一个图案行"
+        },
+        "text": {
+          "en": "Choose one pattern line and fill it from right to left. Each line can hold only one color. Its corresponding wall row must not already contain a placed tile of that color. Never split a pick across multiple pattern lines. Tiles that cannot be placed, or that you choose not to place, go to the floor from left to right.",
+          "zh": "选择同一个图案行，从右向左填入。每行只能有一种颜色，且对应墙面行不能已有该颜色的已放置瓷砖。一次取砖不能分放多个图案行。无法放入或您选择不放入的瓷砖，从左向右放入地板行。"
+        },
+        "asset": "azul_pattern_step_v1.png",
+        "caption": {
+          "en": "AI illustration · Three blue tiles: two fill a two-space line; one goes to the floor. Blue cannot join a line containing red. Cropped board fragments are simplified.",
+          "zh": "AI示意图 · 3块蓝砖中，2块填满两格行，1块进入地板行。已有红砖的行不能加入蓝砖。板块局部为简化示意。"
+        },
+        "remember": {
+          "en": "Printed wall colors are empty spaces; only raised tiles already placed there restrict the matching pattern line.",
+          "zh": "墙面印刷颜色是待填空格；只有已经放上的实体砖，才限制对应图案行。"
+        }
+      },
+      {
+        "title": {
+          "en": "4 · When drafting ends, move to the wall",
+          "zh": "4 · 取砖结束后，移砖铺墙"
+        },
+        "text": {
+          "en": "Players repeat choosing and placing in turn until ALL factories and the center are empty. Only then check pattern lines from top to bottom. From each COMPLETE line, move its rightmost tile onto the matching colored space in the same wall row. Remove its other tiles to the box lid. Incomplete lines stay for the next round.",
+          "zh": "玩家轮流重复选砖与放砖，直到所有工厂展示盘及中央均无瓷砖，才从上到下检查图案行。每个已填满行将最右侧一块移到同一墙面行的对应颜色格，其余砖移入盒盖。未填满行保留至下一轮。"
+        },
+        "asset": "azul_wall_step_v1.png",
+        "caption": {
+          "en": "AI illustration · A full two-blue line sends ONE blue tile to its wall row; the other goes to the box lid. Flat colored squares are printed spaces.",
+          "zh": "AI示意图 · 填满的两蓝行只移1块蓝砖至对应墙面行，另1块移入盒盖。平面彩格为印刷空位。"
+        },
+        "remember": {
+          "en": "A full pattern line does not move to the wall immediately during your pick. Wait until all shared tiles are gone.",
+          "zh": "图案行填满后，不在选砖回合立即铺墙；须等所有公共瓷砖取完。"
+        }
+      },
+      {
+        "title": {
+          "en": "5 · Score each new wall tile",
+          "zh": "5 · 为每块新墙砖计分"
+        },
+        "text": {
+          "en": "Score immediately when a tile reaches the wall. An isolated tile scores 1 point. If it joins a horizontal run, count the connected tiles including the new one; do the same separately for a vertical run. For example, a horizontal run of 3 and a vertical run of 2 score 5 together; the new tile counts in both. Diagonals do not connect.",
+          "zh": "每块砖移至墙面后立即计分。孤立砖得1分。若形成横向连续组，计入含新砖的连续数量；纵向单独同样计算。例如横向3块、纵向2块，合计5分，新砖在两方向分别计入。斜向不算相连。"
+        },
+        "asset": "azul_scoring_v1.png",
+        "caption": {
+          "en": "AI illustration · One raised blue wall tile with no touching placed tiles scores 1 point. Printed colors are not placed tiles.",
+          "zh": "AI示意图 · 只有1块凸起蓝砖且无相邻已放砖，得1分。印刷色格不算已放砖。"
+        },
+        "remember": {
+          "en": "Then apply floor penalties: −1, −1, −2, −2, −2, −3, −3. The starting marker also occupies a penalty space; your score cannot fall below zero.",
+          "zh": "随后按地板格扣分：−1、−1、−2、−2、−2、−3、−3。起始标记也占扣分格；总分最低为0。"
+        }
       }
     ]
   }

@@ -7,7 +7,7 @@ The researcher confirmed: questionnaires are external, after each game; objectiv
 1. External platform: study information, voluntary informed consent, age/language/cultural eligibility, prior-game exposure and all approved pre-exposure covariates. Declined consent, under-18 or ineligible participants must end there and must not be sent to the game website.
 2. Website: generated anonymous matching code and stable counterbalanced assignment, first game's product/lesson/trial/quiz.
 3. External first-game questionnaire: current game's ratings; then return to the website.
-4. Website: neutral 90-second activity, second game's product/lesson/trial/quiz.
+4. Website: second game's product/lesson/trial/quiz immediately, with no break page.
 5. External second-game questionnaire: second-game ratings, final background/usability items and attention check; then return.
 6. Website: finalization and debrief. External platform manages payment and Prolific completion codes if used.
 

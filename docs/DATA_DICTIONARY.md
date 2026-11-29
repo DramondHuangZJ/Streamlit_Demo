@@ -9,19 +9,19 @@ All timestamps are UTC ISO 8601 strings (`...Z`). Times are elapsed wall-clock s
 | `page_timings` | `participant_id`, `page_id`: unique per saved stage; `entered_at`, `exited_at`, `duration_seconds`. A page submit saves timing and next stage together. Refresh does not restart timing. |
 | `trial_responses` | `participant_id`, `game_id`, `item_code`: unique key; `response`: option ID string `0`, `1` or `2`; `correct`: 0/1; `rule_ref`: official rule section/printed page; `recorded_at`. Three items per game (`D_T1`–`D_T3` / `A_T1`–`A_T3`). |
 | `comprehension_responses` | Same response fields; five items per game (`D_Q1`–`D_Q5` / `A_Q1`–`A_Q5`). Exact prompts, labelled options and answer key are in `config/games.json`. |
-| `game_sessions` | `participant_id`, `game_id`: unique key; `game_position`: 1/2; `stimulus_version`, `rules_version`: versions at session creation; `quiz_accuracy`: correct/5; `trial_accuracy`: correct/3. Scores stay missing until the relevant task is saved. |
+| `game_sessions` | `participant_id`, `game_id`: unique key; `game_position`: 1/2; `stimulus_version`, `rules_version`: versions at session creation; `quiz_accuracy`: correct/5; `trial_accuracy`: correct/3. Scores stay missing until every item of the relevant task is saved. In temporary quick review, skipped items have no response rows, partial task accuracy remains NULL, and skip events identify the missing items. All quick-review sessions are test records. |
 | `survey_handoffs` | `participant_id`, `game_id`: unique key; `generated_at`: handoff prepared, not an observed click; `returned_at`: continuation button time; `confirmation_method`: `participant_reported` or `preview_no_survey`; `configured`: whether a link was configured; `questionnaire_version`: researcher-supplied external version, default `external-unconfigured`. No survey response or provider submission proof is received. |
-| `events` | `event_id`: sequence key; `participant_id`; `event_type`: `start` or `filler`; `recorded_at`; `details`: JSON recording external screening boundary/test flag or the three neutral shape counts. |
+| `events` | `event_id`: sequence key; `participant_id`; `event_type`: `start` or `quick_review_skipped`; `recorded_at`; `details`: JSON recording external screening boundary/test flag, or the skipped stage/item codes. Historical protocol versions may contain `filler` events. |
 
-`page_id` order: product, learn, trial, quiz and handoff for the first assigned game; filler; the same five stages for the second game; finish; complete. The final complete page is an acknowledgement and has no next-submit timing record. There are twelve saved transitions in a completed website session.
+`page_id` order: product, learn, trial, quiz and handoff for the first assigned game; the same five stages for the second game; finish; complete. The final complete page is an acknowledgement and has no next-submit timing record. There are eleven saved transitions in a completed website session.
 
 On withdrawal, task responses, timings, game sessions, handoffs, assignment and events are deleted. The anonymous participants row remains only to count withdrawals; the resume capability is invalidated. Exports omit resume hashes and default to completed non-test sessions. Dashboard counts may include in-progress/withdrawn administrative rows; these are not valid questionnaire completions.
 
 ## Versions
 
-- App: `pilot-1.1.0`.
-- Protocol: `external-survey-per-game-1`.
-- Stimulus: `stimuli-3-ai-components-draft`.
+- App: `pilot-1.2.0`.
+- Protocol: `external-survey-no-break-2`.
+- Stimulus: `stimuli-4-azul-walkthrough-draft`.
 - Rules: `rules-1-source-checked`.
 - External questionnaire: not configured. Set `PILOT_QUESTIONNAIRE_VERSION` when the actual instrument is published.
 

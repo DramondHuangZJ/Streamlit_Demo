@@ -1,3 +1,17 @@
+# Verification update · 29 November 2026
+
+Version `pilot-1.2.0` / `external-survey-no-break-2` / `stimuli-4-azul-walkthrough-draft`. The timed break is removed. Quick review is enabled by default in preview only; all trial/quiz items may be blank or partial. Missing items are not imputed, partial accuracy stays NULL, and skipped item codes are logged. Collection rejects quick review and strict preview can be restored with `PILOT_QUICK_REVIEW=false`.
+
+The updated suite passes **23 tests** in 4.33 seconds, including both bilingual complete strict sessions, both all-blank quick-review game orders through debrief, immediate first-handoff to second-product transition, partial-answer accounting, invalid options and server rejection of quick review for collection records. Machine-readable results are in `test-results.xml`. The environment remains as recorded in `test-environment.json`.
+
+Azul has five visual teaching cards including four newly generated before/after images. Generated outputs were visually checked for counts and transitions; the official English rules were rechecked for drafting, right-to-left placement, overflow, wall transfer timing and scoring. Captions flag simplified board fragments. Historical text-length matching is no longer claimed. Fresh native-Chrome inspection was attempted but timed out; browser screenshots below are historical, not evidence of this release. Automated Streamlit rendering and the generated images were checked.
+
+---
+
+## Historical verification · 24–25 November
+
+The following records checks of the earlier build, including its now-removed break. Current behavior and test counts are described above.
+
 # Verification of the pilot website
 
 Verified 24–25 November 2026. This report evaluates website function and stimulus-material preparation, not the dissertation hypotheses or actual stimulus equivalence.

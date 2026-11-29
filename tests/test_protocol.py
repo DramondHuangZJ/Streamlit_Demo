@@ -10,16 +10,12 @@ from pilot.settings import collection_blockers
 
 @pytest.fixture
 def store(tmp_path): return Store(tmp_path/'study.sqlite3')
-def age_filler(store,pid):
-    with store.transaction() as db:
-        db.execute('UPDATE participants SET page_entered_at=? WHERE participant_id=?',((datetime.now(timezone.utc)-timedelta(seconds=91)).isoformat(),pid))
 def complete(store,order=ORDERS[0],is_test=True):
     pid,token=store.start('en',is_test,order if is_test else None)
     for stage in pages((store.participant(pid)['first_game'],store.participant(pid)['second_game']))[:-1]:
         kind,_,gid=stage.partition(':');answers=None
         if kind in ('quiz','trial'): answers={q['code']:q['answer'] for q in GAMES[gid]['quiz' if kind=='quiz' else 'trials']}
         if kind=='handoff': store.prepare_handoff(pid,gid,True)
-        if kind=='filler': age_filler(store,pid);answers={'FILL1':'4','FILL2':'3','FILL3':'5'}
         store.advance(pid,stage,answers)
     return pid,token
 
@@ -38,12 +34,12 @@ def test_assignment_balanced_concurrent_and_stable(store):
 def test_full_protocol_finalization_and_export(store,order):
     pid,token=complete(store,order)
     assert store.participant(pid)['status']=='completed'
-    assert len(store.rows('page_timings',True))==12
+    assert len(store.rows('page_timings',True))==11
     assert len(store.rows('trial_responses',True))==6
     assert len(store.rows('comprehension_responses',True))==10
     assert all(r['correct']==1 for r in store.rows('comprehension_responses',True))
     with pytest.raises(StaleStep): store.advance(pid,'finish')
-    assert len(store.rows('page_timings',True))==12
+    assert len(store.rows('page_timings',True))==11
     assert not store.rows('participants') # tests are excluded by default
     z=zipfile.ZipFile(io.BytesIO(export_zip(store,True)))
     p=pd.read_csv(z.open('participants.csv'));q=pd.read_csv(z.open('comprehension_responses.csv'))
@@ -64,18 +60,32 @@ def test_validation_is_atomic_and_no_answer_changes_after_save(store):
     with pytest.raises(StaleStep):store.advance(pid,'trial:dragon_castle',wrong)
     assert len(store.rows('trial_responses',True))==3
 
-def test_filler_is_enforced_by_server(store):
+def test_no_break_between_games(store):
     pid,_=store.start(forced_order=ORDERS[0])
-    for s in pages(ORDERS[0])[:5]:
-        k,_,g=s.partition(':')
+    assert 'filler' not in pages(ORDERS[0])
+    for stage in pages(ORDERS[0])[:5]:
+        k,_,g=stage.partition(':')
         if k=='handoff':store.prepare_handoff(pid,g,False)
         answers={q['code']:q['answer'] for q in GAMES[g]['trials' if k=='trial' else 'quiz']} if k in ('trial','quiz') else None
-        store.advance(pid,s,answers)
-    with pytest.raises(ValueError):store.advance(pid,'filler',{'FILL1':'4','FILL2':'3','FILL3':'5'})
-    age_filler(store,pid)
-    with pytest.raises(ValueError):store.advance(pid,'filler',{'FILL1':'4'})
-    store.advance(pid,'filler',{'FILL1':'4','FILL2':'3','FILL3':'5'})
+        store.advance(pid,stage,answers)
     assert store.stage(store.participant(pid))=='product:azul'
+
+def test_quick_review_partial_answers_are_missing_and_invalid_options_rejected(store):
+    pid,_=store.start(forced_order=ORDERS[0])
+    store.advance(pid,'product:dragon_castle');store.advance(pid,'learn:dragon_castle')
+    with pytest.raises(ValueError):store.advance(pid,'trial:dragon_castle',{'D_T1':'invalid'},quick_review=True)
+    assert not store.rows('trial_responses',True)
+    store.advance(pid,'trial:dragon_castle',{'D_T1':GAMES['dragon_castle']['trials'][0]['answer'],'D_T2':None},quick_review=True)
+    assert len(store.rows('trial_responses',True))==1
+    assert store.rows('game_sessions',True)[0]['trial_accuracy'] is None
+    event=[r for r in store.rows('events',True) if r['event_type']=='quick_review_skipped'][0]
+    assert set(json.loads(event['details'])['items'])=={'D_T2','D_T3'}
+
+def test_quick_review_cannot_be_used_for_collection_records(store):
+    pid,_=store.start(is_test=False)
+    stage=store.stage(store.participant(pid))
+    with pytest.raises(ValueError,match='test sessions'):store.advance(pid,stage,quick_review=True)
+    assert store.stage(store.participant(pid))==stage
 
 def test_withdrawal_deletes_answers_and_invalidates_resume(store):
     pid,token=store.start();stage=store.stage(store.participant(pid));store.advance(pid,stage)

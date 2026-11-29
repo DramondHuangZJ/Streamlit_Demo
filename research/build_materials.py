@@ -1,4 +1,7 @@
-"""Generate configuration and original schematic assets; no commercial artwork is copied."""
+"""Historical initial material builder. Current reviewed config is maintained directly."""
+import sys
+if "--rebuild-historical" not in sys.argv:
+ raise SystemExit("Historical builder disabled by default: edit config/games.json for current materials. --rebuild-historical deliberately overwrites it with the initial lesson.")
 import json
 from pathlib import Path
 from html import escape

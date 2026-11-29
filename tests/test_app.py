@@ -3,11 +3,11 @@ import pytest
 from streamlit.testing.v1 import AppTest
 from pilot.storage import Store,ORDERS
 from pilot.content import GAMES
-from test_protocol import age_filler
 APP=Path(__file__).resolve().parents[1]/'app.py'
 
 @pytest.mark.parametrize('order,language',[(ORDERS[0],'English'),(ORDERS[1],'简体中文')])
 def test_complete_bilingual_sessions_and_reruns(tmp_path,monkeypatch,order,language):
+    monkeypatch.setenv('PILOT_QUICK_REVIEW','false')
     db=tmp_path/'app.sqlite3';monkeypatch.setenv('PILOT_DB_PATH',str(db));monkeypatch.setenv('PILOT_MODE','preview');monkeypatch.setenv('PILOT_TEST_ORDER',','.join(order))
     a=AppTest.from_file(str(APP)).run()
     a.radio[0].set_value(language).run();a.button[0].click().run()
@@ -26,10 +26,6 @@ def test_complete_bilingual_sessions_and_reruns(tmp_path,monkeypatch,order,langu
             # First try a missing required response, which must not advance.
             a.button[0].click().run();assert store.stage(store.participant(pid))==stage
             for q in qs: a.radio(key=q['code']).set_value(q['answer'])
-        elif stage=='filler':
-            age_filler(store,pid)
-            for code,value in [('FILL1','4'),('FILL2','3'),('FILL3','5')]:a.radio(key=code).set_value(value)
-            a.run()
         a.button[0].click().run()
     assert visited[-1]=='complete'
     assert store.participant(pid)['status']=='completed'
@@ -55,3 +51,25 @@ def test_admin_is_protected(tmp_path,monkeypatch):
     assert a.error and not a.metric
     a.text_input[0].set_value('test-only-password');a.button[0].click().run()
     assert not a.exception and a.metric
+
+@pytest.mark.parametrize('order,language',[(ORDERS[0],'English'),(ORDERS[1],'简体中文')])
+def test_quick_review_all_questions_blank_reaches_debrief(tmp_path,monkeypatch,order,language):
+    db=tmp_path/'review.sqlite3'
+    monkeypatch.setenv('PILOT_DB_PATH',str(db));monkeypatch.setenv('PILOT_MODE','preview')
+    monkeypatch.setenv('PILOT_TEST_ORDER',','.join(order))
+    monkeypatch.delenv('PILOT_QUICK_REVIEW',raising=False)  # on by default in preview
+    a=AppTest.from_file(str(APP)).run();a.radio[0].set_value(language).run();a.button[0].click().run()
+    store=Store(db);pid=a.session_state['participant_id'];visited=[]
+    for _ in range(15):
+        assert not a.exception
+        stage=store.stage(store.participant(pid));visited.append(stage)
+        if stage=='complete':break
+        if stage=='learn:azul':
+            assert len(a.get('imgs')) >= 5
+            assert any('1 ·' in h.value for h in a.subheader)
+        a.button[0].click().run()
+    assert visited[-1]=='complete' and 'filler' not in visited
+    assert store.participant(pid)['status']=='completed'
+    assert not store.rows('trial_responses',True) and not store.rows('comprehension_responses',True)
+    assert len([e for e in store.rows('events',True) if e['event_type']=='quick_review_skipped'])==4
+    assert all(r['quiz_accuracy'] is None for r in store.rows('game_sessions',True))

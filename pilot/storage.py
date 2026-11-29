@@ -104,33 +104,44 @@ class Store:
         if p is None or self.stage(p)!=f'handoff:{game}' or p['status']!='in_progress': raise StaleStep('Not on the questionnaire handoff.')
         with self.transaction() as db:
             db.execute('INSERT OR IGNORE INTO survey_handoffs(participant_id,game_id,generated_at,configured,questionnaire_version) VALUES(?,?,?,?,?)',(pid,game,now(),int(configured),questionnaire_version))
-    def advance(self,pid,expected,answers=None):
+    def advance(self,pid,expected,answers=None,quick_review=False):
         answers=answers or {}; stamp=now()
         with self.transaction() as db:
             row=db.execute('SELECT p.*,a.first_game,a.second_game FROM participants p JOIN assignments a USING(participant_id) WHERE participant_id=?',(pid,)).fetchone()
             if not row: raise ValueError('Unknown participant.')
             p=dict(row); order=(p['first_game'],p['second_game']); stage=pages(order)[p['page_index']]
             if p['status']!='in_progress' or stage!=expected: raise StaleStep('This step was already saved. Refresh to continue.')
+            if quick_review and not p['is_test']: raise ValueError('Quick review is restricted to test sessions.')
             kind,_,game=stage.partition(':')
             if kind in ('trial','quiz'):
-                scores=score_answers(game,'trials' if kind=='trial' else 'quiz',answers)
+                task_kind='trials' if kind=='trial' else 'quiz'
+                questions=GAMES[game][task_kind]
+                if quick_review:
+                    valid_codes={q['code'] for q in questions}
+                    if set(answers)-valid_codes: raise ValueError('Unknown task item.')
+                    supplied={c:v for c,v in answers.items() if v is not None}
+                    # Validate every supplied option before writing anything. Missing items stay absent.
+                    full={q['code']:supplied.get(q['code'],q['answer']) for q in questions}
+                    scores=[r for r in score_answers(game,task_kind,full) if r[0] in supplied]
+                    skipped=sorted(valid_codes-set(supplied))
+                    if skipped:
+                        db.execute('INSERT INTO events(participant_id,event_type,recorded_at,details) VALUES(?,?,?,?)',
+                                   (pid,'quick_review_skipped',stamp,json.dumps({'stage':stage,'items':skipped})))
+                else:
+                    scores=score_answers(game,task_kind,answers)
                 table='trial_responses' if kind=='trial' else 'comprehension_responses'
                 for code,response,correct,ref in scores:
                     db.execute(f'INSERT INTO {table} VALUES(?,?,?,?,?,?,?)',(pid,game,code,response,correct,ref,stamp))
                 column='trial_accuracy' if kind=='trial' else 'quiz_accuracy'
-                db.execute(f'UPDATE game_sessions SET {column}=? WHERE participant_id=? AND game_id=?',(sum(x[2] for x in scores)/len(scores),pid,game))
+                db.execute(f'UPDATE game_sessions SET {column}=? WHERE participant_id=? AND game_id=?',(sum(x[2] for x in scores)/len(scores) if len(scores)==len(questions) else None,pid,game))
             elif kind=='handoff':
                 handoff=db.execute('SELECT * FROM survey_handoffs WHERE participant_id=? AND game_id=?',(pid,game)).fetchone()
                 if not handoff: raise ValueError('Generate the questionnaire handoff first.')
                 method='participant_reported' if handoff['configured'] else 'preview_no_survey'
                 if not handoff['configured'] and not p['is_test']: raise ValueError('Real sessions require a configured questionnaire.')
                 db.execute('UPDATE survey_handoffs SET returned_at=?,confirmation_method=? WHERE participant_id=? AND game_id=?',(stamp,method,pid,game))
-            elif stage=='filler':
-                if seconds(p['page_entered_at'],stamp)<90: raise ValueError('Please complete the 90-second break.')
-                if set(answers)!={'FILL1','FILL2','FILL3'} or any(str(v) not in ('3','4','5','6') for v in answers.values()): raise ValueError('Respond to all three shape-count activities.')
-                db.execute('INSERT INTO events(participant_id,event_type,recorded_at,details) VALUES(?,?,?,?)',(pid,'filler',stamp,json.dumps(answers)))
             elif stage=='finish':
-                for table,expected_n in [('trial_responses',6),('comprehension_responses',10)]:
+                for table,expected_n in ([] if quick_review else [('trial_responses',6),('comprehension_responses',10)]):
                     if db.execute(f'SELECT COUNT(*) FROM {table} WHERE participant_id=?',(pid,)).fetchone()[0]!=expected_n: raise ValueError('Both games must be completed first.')
                 if db.execute('SELECT COUNT(*) FROM survey_handoffs WHERE participant_id=? AND returned_at IS NOT NULL',(pid,)).fetchone()[0]!=2: raise ValueError('Both handoffs must be completed first.')
                 db.execute("UPDATE participants SET status='completed',completed_at=? WHERE participant_id=?",(stamp,pid))
