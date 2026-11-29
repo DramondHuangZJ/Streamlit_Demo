@@ -80,3 +80,13 @@ The separate preview is deployed at https://phd-board-game-pilot.streamlit.app .
 ```
 
 See [verification evidence](docs/VERIFICATION.md), [material provenance](docs/MATERIALS.md) and [the recruitment checklist](docs/RESEARCHER_CHECKLIST.md). This pilot provides stimulus-validation and usability evidence; it does not test the final dissertation hypotheses or establish equivalence from a non-significant difference.
+
+## Required deployment verification
+
+Before declaring an update complete, run the local suite, push, then exercise the deployed preview through both game activities to debrief and resume. This includes testing cached imports across code updates. The reusable live check is:
+
+```sh
+.venv/bin/python research/verify_deployment.py --output /tmp/pilot-live-verification.json
+```
+
+It uses the actual hosted Streamlit session API and checks language-specific board media. It creates preview/test records and retains no credentials in its report. Browser layout inspection remains a separate check; a browser-tool failure must not be presented as successful browser verification.

@@ -1,3 +1,17 @@
+# Deployment failure fix and live verification · 29 November 2026
+
+A user screenshot showed `TypeError` at the callback that passes `quick_review` to `Store.advance`. The failure was reproduced by retaining the previous storage-method signature in Python's imported-module cache while rerunning the updated app. AppTest clean starts had not covered this deployment condition.
+
+`pilot/runtime.py` now fingerprints the application dependency modules and refreshes content, settings, storage and analysis together before app imports when their source changes. This prevents the new callback from calling the old method signature. Unchanged reruns reuse loaded modules. `StaleStep` keeps its exception identity across refreshes. A new regression test deliberately loads the legacy method, starts the app and exercises product, lesson, blank trial and blank quiz callbacks without an exception.
+
+**26 automated tests pass.** The fix was pushed as `a7a3b53`. Two fresh sessions on the actual hosted app, one English and one Simplified Chinese, then reached debrief with every task answer blank and no exceptions. Each loaded its correct language-specific full-board image: fetched hosted media was compared with the locally expected Streamlit-resized/reformatted bytes. Both sessions reconnected through their opaque resume capability and restored completed state. These two sessions happened to use Azul first; both orders are covered separately by the automated tests. See `live-verification.json`.
+
+Native Chrome and in-app-browser control timed out. Live execution was instead verified using the deployed Streamlit WebSocket session API (through its Community Cloud `/~/+/` route) plus HTTP image requests. This verifies actual hosted callback execution, completion, resume and media delivery; it does not claim a fresh browser layout inspection or a real external questionnaire-provider test. Cookies and resume tokens remained in memory and are absent from published evidence.
+
+Repeat the hosted check with `.venv/bin/python research/verify_deployment.py --output /tmp/pilot-live-verification.json`. It refuses to proceed without the test-preview notice. Project AGENTS.md now requires successful deployed execution checks before reporting a website update complete; a successful push and local tests alone are insufficient.
+
+---
+
 # Full-board orientation update · 29 November 2026
 
 App `pilot-1.2.1`, stimulus `stimuli-5-bilingual-board-draft`. Azul now begins with a full, uncropped colored-side player-board rendering and three area definitions covering location, purpose and an example. English and Simplified Chinese image variants are selected by participant language; the score track is identified separately. The existing move walkthrough follows. Temporary quick review and the no-break flow are retained.

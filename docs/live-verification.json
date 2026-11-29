@@ -1,0 +1,169 @@
+{
+  "method": "deployed Streamlit WebSocket API and HTTP image fetch",
+  "app_url": "https://phd-board-game-pilot.streamlit.app/",
+  "sessions": [
+    {
+      "language": "en",
+      "stages_visited": 13,
+      "all_questions_blank": true,
+      "completed": true,
+      "resume_verified": true,
+      "board_language_and_image_bytes_verified": true,
+      "headings": [
+        [
+          "Board Game Learning Study",
+          "Before starting"
+        ],
+        [
+          "Azul",
+          "Your objective",
+          "In the box"
+        ],
+        [
+          "Azul",
+          "Meet your full player board",
+          "A · Pattern lines — prepare tiles",
+          "B · Wall — build your permanent design",
+          "C · Floor line — tiles that cost points",
+          "1 · Choose from ONE factory",
+          "2 · OR choose from the center",
+          "3 · Fill ONE pattern line",
+          "4 · When drafting ends, move to the wall",
+          "5 · Score each new wall tile",
+          "Round end and game end",
+          "Quick questions"
+        ],
+        [
+          "Azul",
+          "Try one short turn"
+        ],
+        [
+          "Azul",
+          "Check your understanding"
+        ],
+        [
+          "Azul",
+          "Your questionnaire"
+        ],
+        [
+          "Dragon Castle",
+          "Your objective",
+          "In the box"
+        ],
+        [
+          "Dragon Castle",
+          "Goal and pilot setup",
+          "Choose an action",
+          "Place the tiles",
+          "Groups and points",
+          "Shrines",
+          "Ending the game",
+          "Example 1 · matching pieces",
+          "Example 2 · a group of four",
+          "Quick questions"
+        ],
+        [
+          "Dragon Castle",
+          "Try one short turn"
+        ],
+        [
+          "Dragon Castle",
+          "Check your understanding"
+        ],
+        [
+          "Dragon Castle",
+          "Your questionnaire"
+        ],
+        [
+          "You have explored both games"
+        ],
+        [
+          "Thank you for taking part",
+          "Azul",
+          "Dragon Castle"
+        ]
+      ]
+    },
+    {
+      "language": "zh",
+      "stages_visited": 12,
+      "all_questions_blank": true,
+      "completed": true,
+      "resume_verified": true,
+      "board_language_and_image_bytes_verified": true,
+      "headings": [
+        [
+          "Azul",
+          "游戏目标",
+          "组件概览"
+        ],
+        [
+          "Azul",
+          "先认识完整玩家板",
+          "A · 图案行——暂存并凑齐瓷砖",
+          "B · 墙面——铺出保留的图案",
+          "C · 地板行——产生扣分的区域",
+          "1 · 从一个工厂展示盘选砖",
+          "2 · 或从公共中央选砖",
+          "3 · 填入同一个图案行",
+          "4 · 取砖结束后，移砖铺墙",
+          "5 · 为每块新墙砖计分",
+          "回合结束与游戏结束",
+          "简短答疑"
+        ],
+        [
+          "Azul",
+          "试做一个简短回合"
+        ],
+        [
+          "Azul",
+          "检查您的理解"
+        ],
+        [
+          "Azul",
+          "您的问卷"
+        ],
+        [
+          "Dragon Castle",
+          "游戏目标",
+          "组件概览"
+        ],
+        [
+          "Dragon Castle",
+          "目标与试做设置",
+          "选择行动",
+          "放置牌块",
+          "牌组与分数",
+          "神龛",
+          "游戏结束",
+          "示例1 · 匹配牌块",
+          "示例2 · 四块牌组",
+          "简短答疑"
+        ],
+        [
+          "Dragon Castle",
+          "试做一个简短回合"
+        ],
+        [
+          "Dragon Castle",
+          "检查您的理解"
+        ],
+        [
+          "Dragon Castle",
+          "您的问卷"
+        ],
+        [
+          "您已体验两款游戏"
+        ],
+        [
+          "感谢参与",
+          "Azul",
+          "Dragon Castle"
+        ]
+      ]
+    }
+  ],
+  "verified_at": "2026-11-29T08:43:55.076097+00:00",
+  "tested_application_commit": "a7a3b53ab173a23b9cbba06f23532b7e87e7cca9",
+  "browser_layout_inspection": false
+}
